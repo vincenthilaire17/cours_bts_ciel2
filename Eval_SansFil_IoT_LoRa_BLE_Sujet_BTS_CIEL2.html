@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="BTS CIEL - Vincent Hilaire" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Évaluation Écrite BTS CIEL 2 (1h30) : Communications Sans Fil IoT (LoRa, BLE Beacon, BLE GATT), Autonomie, Code &amp; Trame</title>
+
+  <style>
+    @page {
+      margin: 1.1cm 1.2cm;
+      size: A4 portrait;
+    }
+
+    html {
+      color: #1a1a1a;
+      background-color: #f1f5f9;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      color: #1e293b;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 28px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      font-size: 9.5pt;
+    }
+
+    @media print {
+      html { background-color: #ffffff; }
+      body {
+        background-color: transparent;
+        color: #000000;
+        font-size: 8.9pt;
+        max-width: 100%;
+        padding: 0;
+        box-shadow: none;
+      }
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; }
+      pre, table, .figure-box, .callout, .answer-box, .formula-box { page-break-inside: avoid; }
+      h2, h3 { page-break-after: avoid; }
+    }
+
+    .btn-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+    .btn {
+      background: #133857;
+      color: #ffffff;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 8.5pt;
+      cursor: pointer;
+    }
+    .btn:hover { background: #0b2439; }
+
+    /* Cartouche d'évaluation style BTS */
+    .exam-header {
+      border: 2px solid #133857;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .exam-banner {
+      background: #133857;
+      color: #ffffff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .exam-banner h1 {
+      margin: 0;
+      font-size: 14.5pt;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .exam-banner .sub {
+      font-size: 8.8pt;
+      color: #bae6fd;
+      margin-top: 2px;
+    }
+    .pill-sujet {
+      background: #335c7d;
+      border: 1px solid #7dd3fc;
+      color: #ffffff;
+      font-size: 8.2pt;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 14px;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1.3fr 1fr 0.8fr;
+      border-bottom: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .student-cell {
+      padding: 7px 10px;
+      border-right: 1px solid #cbd5e1;
+      min-height: 36px;
+    }
+    .student-cell:last-child { border-right: none; text-align: center; }
+    .cell-label {
+      font-size: 7pt;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .cell-val {
+      font-size: 9pt;
+      margin-top: 4px;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .exam-meta {
+      background: #f8fafc;
+      padding: 7px 14px;
+      font-size: 8.4pt;
+      color: #334155;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    /* Bandeau de partie */
+    .part-bar {
+      background: #133857;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 6px;
+      margin-top: 18px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 10.6pt;
+    }
+    .part-pts {
+      background: #ffffff;
+      color: #133857;
+      font-size: 8.4pt;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+
+    /* Encadrés */
+    .callout {
+      border-radius: 6px;
+      padding: 9px 13px;
+      margin: 10px 0;
+      font-size: 8.9pt;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      background: #f0f9ff;
+      color: #0c4a6e;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+      font-size: 9.3pt;
+    }
+
+    /* Questions & zones de réponse */
+    .q-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    .q-text { flex: 1; }
+    .q-pts {
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .answer-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #ffffff;
+      padding: 6px 10px;
+      margin: 5px 0 10px 0;
+    }
+    .answer-hint {
+      font-size: 7.6pt;
+      color: #64748b;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+    .write-line {
+      border-bottom: 1px dotted #94a3b8;
+      height: 20px;
+    }
+
+    /* Tableaux */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 8px 0 10px 0;
+      font-size: 8.6pt;
+    }
+    th, td {
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* Code */
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 13px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.1pt;
+      line-height: 1.42;
+      overflow-x: auto;
+      margin: 8px 0;
+      border: 1px solid #334155;
+    }
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .tag-m {
+      display: inline-block;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 0 5px;
+      border-radius: 3px;
+      font-size: 7.8pt;
+    }
+    .kw { color: #38bdf8; font-weight: 600; }
+    .str { color: #86efac; }
+    .num { color: #fbbf24; }
+    .pp { color: #c084fc; }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #133857;
+      border-radius: 5px;
+      padding: 6px 10px;
+      margin: 8px 0;
+      font-size: 8.8pt;
+      text-align: center;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 3px;
+    }
+    .frac .num { border-bottom: 1px solid #1e293b; padding: 0 4px; color: inherit; }
+    .frac .den { padding: 0 4px; }
+
+    .figure-box { margin: 10px 0; text-align: center; }
+    .figure-caption { font-size: 8pt; color: #475569; font-style: italic; margin-top: 4px; }
+
+    .frame-dump {
+      background: #0f172a;
+      color: #38bdf8;
+      border: 2px solid #0284c7;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: Consolas, monospace;
+      font-size: 9.5pt;
+      letter-spacing: 0.6px;
+      margin: 8px 0;
+      text-align: center;
+    }
+    .frame-dump .hl { color: #fde047; font-weight: 700; }
+
+    p { margin: 0.4em 0; }
+    ul { margin: 0.35em 0; padding-left: 1.35em; }
+    li { margin-bottom: 0.25em; }
+  </style>
+</head>
+<body>
+
+  <div class="btn-bar no-print">
+    <span style="font-weight:700; color:#133857; font-size:9pt;">BTS CIEL 2 — Évaluation Sans Fil IoT (Sujet Élève — 1h30)</span>
+    <button class="btn" onclick="window.print()">Imprimer / Exporter PDF</button>
+  </div>
+
+  <!-- CARTOUCHE D'ÉVALUATION -->
+  <div class="exam-header">
+    <div class="exam-banner">
+      <div>
+        <h1>ÉVALUATION ÉCRITE — Communications Sans Fil IoT &amp; Systèmes Embarqués</h1>
+        <div class="sub">BTS CIEL — Option B (Électronique et Réseaux) — 2<sup>e</sup> Année &bull; Wi-Fi, BLE (Beacon / GATT) &amp; LoRaWAN</div>
+      </div>
+      <span class="pill-sujet">SUJET ÉLÈVE</span>
+    </div>
+    <div class="student-grid">
+      <div class="student-cell"><div class="cell-label">Nom</div></div>
+      <div class="student-cell"><div class="cell-label">Prénom</div></div>
+      <div class="student-cell"><div class="cell-label">Classe / Date</div><div class="cell-val">BTS CIEL 2 &nbsp;/&nbsp; ___/___/20___</div></div>
+      <div class="student-cell"><div class="cell-label">Note finale</div><div class="cell-val" style="font-size:11pt;">_____ / 20</div></div>
+    </div>
+    <div class="exam-meta">
+      <span><strong>Durée :</strong> 1 h 30</span>
+      <span><strong>Calculatrice :</strong> Autorisée (mode examen)</span>
+      <span><strong>Documents :</strong> Interdits (toutes les données techniques sont fournies)</span>
+      <span><strong>Rédaction :</strong> Formule littérale &rarr; Application numérique &rarr; Unité</span>
+    </div>
+  </div>
+
+  <!-- MISE EN SITUATION -->
+  <div class="callout">
+    <div class="callout-title">Mise en situation — Modernisation IoT d'un Site Logistique &amp; Frigorifique</div>
+    <p>Un site industriel souhaite déployer une infrastructure de capteurs sans fil couvrant quatre besoins distincts : repérage d'allées en entrepôt, diagnostic mobile sur sonde de maintenance, télémesure de cuves extérieures isolées et vidéosurveillance d'un quai. Votre mission comporte quatre parties indépendantes : <strong>choisir les technologies radio adaptées</strong>, <strong>valider l'autonomie énergétique d'un nœud LoRaWAN</strong>, <strong>analyser et commenter un firmware BLE GATT</strong>, puis <strong>décoder une trame BLE connectée et vérifier son CRC</strong>.</p>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PARTIE 1 : CAHIER DES CHARGES & CHOIX TECHNOLOGIQUES                      -->
+  <!-- ========================================================================= -->
+  <div class="part-bar">
+    <span>PARTIE 1 — Analyse du Cahier des Charges &amp; Choix Technologiques Sans Fil</span>
+    <span class="part-pts">4,5 points</span>
+  </div>
+
+  <p>Le bureau d'études doit sélectionner, pour chacun des 4 sous-systèmes ci-dessous, la technologie la plus pertinente parmi : <strong>Wi-Fi (IEEE 802.11)</strong>, <strong>BLE Beacon (Broadcast)</strong>, <strong>BLE GATT (Connecté)</strong> et <strong>LoRaWAN (868 MHz)</strong>.</p>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q1.1 —</strong> Compléter le tableau ci-dessous en indiquant la <strong>technologie retenue</strong> et <strong>deux justifications techniques chiffrées</strong> issues du cahier des charges.</div>
+    <span class="q-pts">2 pts</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:44%;">Sous-système &amp; Contraintes du Cahier des Charges</th>
+        <th style="width:20%;">Technologie retenue</th>
+        <th style="width:36%;">2 justifications techniques (portée, débit, mode, énergie)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A. Balises de repérage d'allées (50 unités) :</strong> diffusion en continu d'un identifiant de zone (Major/Minor) vers toute tablette à &lt; 15 m, <strong>sans connexion ni appairage</strong>, autonomie &gt; 1 an sur pile bouton CR2032.</td>
+        <td style="height:46px;"></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>B. Sonde mobile de maintenance :</strong> un technicien se connecte ponctuellement avec son smartphone (portée 5 m) pour lire la charge batterie en temps réel, recevoir des alertes automatiques (<code>Notify</code>) et écrire un seuil d'alarme.</td>
+        <td style="height:46px;"></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>C. Capteurs de cuves extérieures (12 unités) :</strong> distance jusqu'à <strong>1,8 km</strong> du bâtiment principal, pas de secteur ni de couverture Wi-Fi/4G, envoi de <strong>5 octets toutes les 15 min</strong>, autonomie exigée <strong>&gt; 5 ans</strong> sur pile Lithium AA.</td>
+        <td style="height:46px;"></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>D. Caméra d'inspection de quai :</strong> transmission d'un flux vidéo HD continu à <strong>4 Mbit/s</strong> vers le réseau local à 20 m, alimentée sur secteur 230 V.</td>
+        <td style="height:46px;"></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q1.2 —</strong> Expliquer la différence architecturale entre <strong>BLE Beacon</strong> et <strong>BLE GATT</strong> (type de trame d'annonce, liaison point-à-point, structuration des données). Quel risque cybersécurité majeur apparaît si le sous-système B accepte les connexions sans code PIN ?</div>
+    <span class="q-pts">1,5 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q1.3 — Bilan de liaison (Sous-système C — LoRa 868 MHz) :</strong> Sur la cuve la plus éloignée (1,8 km), la passerelle relève un signal reçu <strong>RSSI = &minus;116 dBm</strong> pour une sensibilité récepteur en SF9 de <strong><i>S</i><sub>RX</sub> = &minus;130 dBm</strong>. Calculer la marge de réception (<em>Fade Margin</em>) et conclure face à la marge minimale exigée de <strong>10 dB</strong>.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PARTIE 2 : ETUDE ENERGETIQUE & AUTONOMIE                                  -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="part-bar">
+    <span>PARTIE 2 — Étude Énergétique &amp; Calcul d'Autonomie du Capteur LoRaWAN</span>
+    <span class="part-pts">5 points</span>
+  </div>
+
+  <div class="callout">
+    <strong>Données du capteur (Sous-système C) :</strong> Pile Lithium AA LiSOCl<sub>2</sub> (3,6 V) de capacité nominale <strong><i>C</i><sub>nom</sub> = 2 400 mAh</strong>, facteur de sécurité/autodécharge <strong>&eta; = 0,80</strong>, résistance interne <strong><i>R</i><sub>i</sub> = 10 &Omega;</strong> &bull; Période d'envoi : <strong><i>T</i><sub>cycle</sub> = 15 min = 900 s</strong> &bull; Mesure à l'oscilloscope <strong>Digilent AD3</strong> aux bornes d'un shunt <strong><i>R</i><sub>shunt</sub> = 10 &Omega;</strong>.
+  </div>
+
+  <!-- FIGURE 1 : CHRONOGRAMME AD3 LORAWAN -->
+  <div class="figure-box">
+    <svg viewBox="0 0 940 325" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gWake" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.12"/>
+        </linearGradient>
+        <linearGradient id="gTx" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ef4444" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#ef4444" stop-opacity="0.15"/>
+        </linearGradient>
+        <linearGradient id="gRx" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.78"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.12"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="940" height="325" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="470" y="21" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#133857" text-anchor="middle">
+        RELEVÉ OSCILLOSCOPE DIGILENT AD3 — TENSION SHUNT &Delta;U (R_shunt = 10 &Omega;) SUR 1 CYCLE LORAWAN (T_cycle = 900 s)
+      </text>
+
+      <g transform="translate(26, 32)">
+        <rect x="0" y="0" width="888" height="278" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.8"/>
+        <g stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3">
+          <line x1="84" y1="45"  x2="862" y2="45"/>
+          <line x1="84" y1="95"  x2="862" y2="95"/>
+          <line x1="84" y1="145" x2="862" y2="145"/>
+          <line x1="84" y1="195" x2="862" y2="195"/>
+          <line x1="84" y1="225" x2="862" y2="225"/>
+        </g>
+
+        <!-- Axes -->
+        <line x1="84" y1="238" x2="84" y2="20" stroke="#94a3b8" stroke-width="1.6"/>
+        <polygon points="80,20 84,11 88,20" fill="#94a3b8"/>
+        <text x="78" y="15" fill="#38bdf8" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="bold" text-anchor="end">&Delta;U (mV)</text>
+
+        <line x1="84" y1="225" x2="866" y2="225" stroke="#94a3b8" stroke-width="1.6"/>
+        <polygon points="866,221 875,225 866,229" fill="#94a3b8"/>
+        <text x="870" y="242" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="8.3" font-weight="bold" text-anchor="end">Temps t (échelle non linéaire)</text>
+
+        <!-- Graduations Y (800 mV -> y=45, 200 mV -> y=180, 150 mV -> y=191, 0 -> y=225) -->
+        <text x="76" y="229" fill="#94a3b8" font-family="Consolas, monospace" font-size="8.2" text-anchor="end">0 mV</text>
+        <text x="76" y="195" fill="#38bdf8" font-family="Consolas, monospace" font-size="8.2" text-anchor="end">150 mV</text>
+        <text x="76" y="180" fill="#fbbf24" font-family="Consolas, monospace" font-size="8.2" text-anchor="end">200 mV</text>
+        <text x="76" y="49"  fill="#f87171" font-family="Consolas, monospace" font-size="8.8" font-weight="bold" text-anchor="end">800 mV</text>
+
+        <line x1="84" y1="45" x2="465" y2="45" stroke="#ef4444" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.7"/>
+
+        <!-- Veille avant -->
+        <line x1="84" y1="224" x2="155" y2="224" stroke="#10b981" stroke-width="2.6"/>
+
+        <!-- Phase 1 : Réveil + Mesure (40 ms, 150 mV) -->
+        <polygon points="158,225 158,191 260,191 260,225" fill="url(#gWake)"/>
+        <polyline points="155,224 158,191 260,191 264,45" stroke="#38bdf8" stroke-width="2.4" fill="none"/>
+        <rect x="148" y="138" width="112" height="36" rx="4" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+        <text x="204" y="152" fill="#bae6fd" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" text-anchor="middle">Phase 1 : Réveil + ADC</text>
+        <text x="204" y="166" fill="#7dd3fc" font-family="Consolas, monospace" font-size="7.8" text-anchor="middle">&Delta;U1 = 150 mV &bull; 40 ms</text>
+
+        <!-- Phase 2 : TX LoRa SF9 (160 ms, 800 mV) -->
+        <polygon points="264,225 264,45 456,45 456,225" fill="url(#gTx)"/>
+        <polyline points="264,45 456,45 460,180" stroke="#ef4444" stroke-width="2.8" fill="none"/>
+        <rect x="278" y="64" width="164" height="40" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.2"/>
+        <text x="360" y="80" fill="#fecaca" font-family="'Segoe UI', sans-serif" font-size="8.6" font-weight="bold" text-anchor="middle">Phase 2 : Émission TX LoRa</text>
+        <text x="360" y="95" fill="#ffffff" font-family="Consolas, monospace" font-size="8.2" text-anchor="middle">&Delta;U_TX = 800 mV &bull; 160 ms</text>
+
+        <!-- Phase 3 : Fenêtre RX1 (50 ms, 200 mV) -->
+        <polygon points="460,225 460,180 546,180 546,225" fill="url(#gRx)"/>
+        <polyline points="460,180 546,180 550,224" stroke="#f59e0b" stroke-width="2.4" fill="none"/>
+        <rect x="466" y="124" width="118" height="36" rx="4" fill="#78350f" stroke="#f59e0b" stroke-width="1"/>
+        <text x="525" y="138" fill="#fef3c7" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" text-anchor="middle">Phase 3 : Fenêtre RX1</text>
+        <text x="525" y="152" fill="#fde68a" font-family="Consolas, monospace" font-size="7.8" text-anchor="middle">&Delta;U_RX = 200 mV &bull; 50 ms</text>
+
+        <!-- Phase 4 : Deep Sleep (899,75 s, 15 uA) -->
+        <line x1="550" y1="224" x2="725" y2="224" stroke="#10b981" stroke-width="2.8"/>
+        <line x1="725" y1="217" x2="732" y2="231" stroke="#94a3b8" stroke-width="1.8"/>
+        <line x1="734" y1="217" x2="741" y2="231" stroke="#94a3b8" stroke-width="1.8"/>
+        <line x1="741" y1="224" x2="858" y2="224" stroke="#10b981" stroke-width="2.8"/>
+
+        <rect x="598" y="172" width="256" height="38" rx="4" fill="#064e3b" stroke="#10b981" stroke-width="1.1"/>
+        <text x="726" y="188" fill="#a7f3d0" font-family="'Segoe UI', sans-serif" font-size="8.4" font-weight="bold" text-anchor="middle">Phase 4 : Deep Sleep (Sommeil Profond)</text>
+        <text x="726" y="202" fill="#6ee7b7" font-family="Consolas, monospace" font-size="8" text-anchor="middle">t_sleep = 899,75 s &bull; I_sleep = 15 &mu;A (datasheet)</text>
+
+        <!-- Cotation phase active -->
+        <line x1="158" y1="250" x2="546" y2="250" stroke="#f8fafc" stroke-width="1.4"/>
+        <line x1="158" y1="245" x2="158" y2="255" stroke="#f8fafc" stroke-width="1.4"/>
+        <line x1="546" y1="245" x2="546" y2="255" stroke="#f8fafc" stroke-width="1.4"/>
+        <text x="352" y="266" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="8.4" font-weight="bold" text-anchor="middle">
+          Phase Active Totale : t_actif = 40 + 160 + 50 = 250 ms (0,25 s)
+        </text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 1 — Profil de consommation du capteur LoRaWAN mesuré aux bornes du shunt R<sub>shunt</sub> = 10 &Omega; sur 1 cycle de 900 s.</div>
+  </div>
+
+  <div class="formula-box">
+    <strong>Rappels :</strong> &emsp;
+    <i>I</i> = <span class="frac"><span class="num">&Delta;<i>U</i></span><span class="den"><i>R</i><sub>shunt</sub></span></span> &emsp;|&emsp;
+    <i>I</i><sub>moyen</sub> = <span class="frac"><span class="num">&Sigma;(<i>I</i><sub>k</sub> &times; <i>t</i><sub>k</sub>)</span><span class="den"><i>T</i><sub>cycle</sub></span></span> &emsp;|&emsp;
+    <i>T</i><sub>autonomie (h)</sub> = <span class="frac"><span class="num"><i>C</i><sub>nom</sub> &times; &eta;</span><span class="den"><i>I</i><sub>moyen</sub></span></span> &emsp;|&emsp;
+    1 an = 8 760 h
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q2.1 —</strong> À l'aide du relevé Figure 1 et de la loi d'Ohm, calculer les courants <strong><i>I</i><sub>1</sub></strong>, <strong><i>I</i><sub>TX</sub></strong> et <strong><i>I</i><sub>RX</sub></strong> en mA.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q2.2 —</strong> Calculer le produit <i>I</i><sub>k</sub> &times; <i>t</i><sub>k</sub> (en <strong>&mu;A&middot;s</strong>) pour la phase active totale puis pour la phase de veille (899,75 s à 15 &mu;A). En déduire le <strong>courant moyen <i>I</i><sub>moyen</sub></strong> (en &mu;A et en mA) sur le cycle de 900 s.</div>
+    <span class="q-pts">1,5 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q2.3 —</strong> Calculer l'<strong>autonomie prévisionnelle</strong> sur la pile 2 400 mAh (avec &eta; = 0,80) en heures puis en <strong>années</strong>. Conclure vis-à-vis du cahier des charges (&gt; 5 ans).</div>
+    <span class="q-pts">1,5 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q2.4 —</strong> Calculer la chute de tension <strong>&Delta;<i>V</i></strong> provoquée par le pic TX (80 mA) à travers la résistance interne <i>R</i><sub>i</sub> = 10 &Omega;. Expliquer le risque de <em>Brown-Out Reset (BOR)</em> et nommer le composant passif de protection à ajouter au plus près de l'alimentation.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PARTIE 3 : ANALYSE & COMMENTAIRE DE CODE EMBARQUE BLE GATT                -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="part-bar">
+    <span>PARTIE 3 — Analyse &amp; Commentaire Partiel d'un Firmware BLE GATT (Sous-système B)</span>
+    <span class="part-pts">5 points</span>
+  </div>
+
+  <p>Le programme Arduino/C++ ci-dessous équipe la sonde mobile de maintenance (carte <strong>Arduino Nano 33 BLE</strong>, référence ADC <strong><i>V</i><sub>ref</sub> = 3,3 V</strong>). Les commentaires de cinq instructions clés ont été retirés et remplacés par les repères <span class="tag-m">[1]</span> à <span class="tag-m">[5]</span>.</p>
+
+  <pre><code><span class="pp">#include</span> <span class="str">&lt;ArduinoBLE.h&gt;</span>
+
+BLEService batteryService(<span class="str">"180F"</span>);                                         <span class="tag-m">[1]</span>
+BLEUnsignedCharCharacteristic batteryLevelChar(<span class="str">"2A19"</span>, BLERead | BLENotify);
+
+<span class="kw">int</span> oldBatteryLevel = <span class="num">0</span>;
+<span class="kw">long</span> previousMillis = <span class="num">0</span>;
+
+<span class="kw">void</span> setup() {
+  Serial.begin(<span class="num">9600</span>);
+  <span class="kw">if</span> (!BLE.begin()) { Serial.println(<span class="str">"Erreur BLE"</span>); <span class="kw">while</span> (<span class="num">1</span>); }           <span class="tag-m">[2]</span>
+  BLE.setLocalName(<span class="str">"SondeMaint01"</span>);
+  BLE.setAdvertisedService(batteryService);
+  batteryService.addCharacteristic(batteryLevelChar);
+  BLE.addService(batteryService);
+  BLE.advertise();                                                         <span class="tag-m">[3]</span>
+}
+
+<span class="kw">void</span> loop() {
+  BLEDevice central = BLE.central();
+  <span class="kw">if</span> (central) {
+    <span class="kw">while</span> (central.connected()) {
+      <span class="kw">long</span> currentMillis = millis();
+      <span class="kw">if</span> (currentMillis - previousMillis &gt;= <span class="num">200</span>) {                         <span class="tag-m">[4]</span>
+        previousMillis = currentMillis;
+        updateBatteryLevel();
+      }
+    }
+  }
+}
+
+<span class="kw">void</span> updateBatteryLevel() {
+  <span class="kw">int</span> battery = analogRead(A0);                                            <span class="tag-m">[5]</span>
+  <span class="kw">int</span> batteryLevel = map(battery, <span class="num">0</span>, <span class="num">1023</span>, <span class="num">0</span>, <span class="num">100</span>);
+  <span class="kw">if</span> (batteryLevel != oldBatteryLevel) {
+    batteryLevelChar.writeValue(batteryLevel);
+    oldBatteryLevel = batteryLevel;
+  }
+}</code></pre>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q3.1 — Commentaire de code :</strong> Rédiger dans le tableau ci-dessous le commentaire technique précis expliquant le rôle de chacun des 5 repères <span class="tag-m">[1]</span> à <span class="tag-m">[5]</span>.</div>
+    <span class="q-pts">2,5 pts</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%;">Repère</th>
+        <th style="width:88%;">Rôle technique précis (commentaire attendu)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>[1]</strong></td><td style="height:32px;"></td></tr>
+      <tr><td><strong>[2]</strong></td><td style="height:32px;"></td></tr>
+      <tr><td><strong>[3]</strong></td><td style="height:32px;"></td></tr>
+      <tr><td><strong>[4]</strong></td><td style="height:32px;"></td></tr>
+      <tr><td><strong>[5]</strong></td><td style="height:32px;"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q3.2 —</strong> Justifier l'intérêt du test <code>if (batteryLevel != oldBatteryLevel)</code> avant <code>writeValue()</code>. Ensuite, si <code>analogRead(A0)</code> renvoie la valeur brute <strong>820</strong> (ADC 10 bits, <i>V</i><sub>ref</sub> = 3,3 V), calculer le pourcentage <code>batteryLevel</code> transmis et la tension présente sur <code>A0</code>.</div>
+    <span class="q-pts">1,5 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q3.3 —</strong> Nommer le mécanisme BLE standard permettant d'imposer un <strong>code PIN à 6 chiffres</strong> et un <strong>chiffrement AES-128</strong> afin de sécuriser l'accès à cette sonde en atelier.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PARTIE 4 : DECODAGE DE TRAME BLE CONNECTEE & CRC                          -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="part-bar">
+    <span>PARTIE 4 — Décodage d'une Trame BLE Connectée (Notification GATT) &amp; CRC</span>
+    <span class="part-pts">5,5 points</span>
+  </div>
+
+  <p>Lorsqu'un technicien est connecté à <code>"SondeMaint01"</code>, un sniffer radio capture la trame de <strong>18 octets</strong> émise par <code>batteryLevelChar.writeValue(batteryLevel)</code> (Figure 2). Tous les champs multi-octets de la pile BLE (Access Address, L2CAP, Handle) sont transmis en <strong>Little Endian</strong> (octet de poids faible en premier).</p>
+
+  <!-- FIGURE 2 : TRAME BLE DATA CHANNEL (GATT NOTIFICATION) -->
+  <div class="figure-box">
+    <svg viewBox="0 0 950 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="950" height="220" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="475" y="20" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="800" fill="#133857" text-anchor="middle">
+        STRUCTURE D'UNE TRAME BLE CONNECTÉE (DATA CHANNEL PDU &rarr; L2CAP &rarr; ATT NOTIFICATION / 18 OCTETS)
+      </text>
+
+      <!-- Ligne 1 : Link Layer -->
+      <rect x="16" y="34" width="76" height="52" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="54" y="51" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#0c4a6e" text-anchor="middle">Préambule</text>
+      <text x="54" y="64" font-family="Consolas, monospace" font-size="7.5" fill="#0369a1" text-anchor="middle">1 o. (o.00)</text>
+      <text x="54" y="77" font-family="Consolas, monospace" font-size="7" fill="#475569" text-anchor="middle">0xAA / 0x55</text>
+
+      <rect x="96" y="34" width="150" height="52" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="171" y="51" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#0c4a6e" text-anchor="middle">Access Address (Connexion)</text>
+      <text x="171" y="64" font-family="Consolas, monospace" font-size="7.5" fill="#0369a1" text-anchor="middle">4 o. (o.01..04) LE</text>
+      <text x="171" y="77" font-family="'Segoe UI', sans-serif" font-size="7" fill="#1e3a8a" text-anchor="middle">Unique par connexion</text>
+
+      <rect x="250" y="34" width="136" height="52" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+      <text x="318" y="51" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#92400e" text-anchor="middle">En-tête PDU Données</text>
+      <text x="318" y="64" font-family="Consolas, monospace" font-size="7.5" fill="#b45309" text-anchor="middle">2 o. (o.05..06)</text>
+      <text x="318" y="77" font-family="'Segoe UI', sans-serif" font-size="7" fill="#78350f" text-anchor="middle">LLID (0x02) + Len</text>
+
+      <rect x="390" y="34" width="442" height="52" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+      <text x="611" y="51" font-family="'Segoe UI', sans-serif" font-size="8.6" font-weight="bold" fill="#ffffff" text-anchor="middle">Payload PDU : L2CAP (4 o.) + Notification ATT/GATT (4 o.)</text>
+      <text x="611" y="65" font-family="Consolas, monospace" font-size="7.6" fill="#dcfce7" text-anchor="middle">8 octets (o.07..14) — Décomposés ci-dessous &darr;</text>
+      <text x="611" y="78" font-family="'Segoe UI', sans-serif" font-size="7" fill="#bbf7d0" text-anchor="middle">L2CAP CID = 0x0004 (ATT) &bull; ATT Opcode = 0x1B (Handle Value Notification)</text>
+
+      <rect x="836" y="34" width="98" height="52" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+      <text x="885" y="51" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#991b1b" text-anchor="middle">CRC-24</text>
+      <text x="885" y="64" font-family="Consolas, monospace" font-size="7.5" fill="#b91c1c" text-anchor="middle">3 o. (o.15..17)</text>
+      <text x="885" y="77" font-family="'Segoe UI', sans-serif" font-size="7" fill="#7f1d1d" text-anchor="middle">Protège o.05..14</text>
+
+      <!-- Ligne 2 : Zoom L2CAP + ATT -->
+      <line x1="390" y1="86" x2="16"  y2="122" stroke="#16a34a" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="832" y1="86" x2="934" y2="122" stroke="#16a34a" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <rect x="16" y="122" width="174" height="58" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="103" y="139" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#0c4a6e" text-anchor="middle">L2CAP Length (o.07..08)</text>
+      <text x="103" y="153" font-family="Consolas, monospace" font-size="7.5" fill="#0369a1" text-anchor="middle">2 octets (Little Endian)</text>
+      <text x="103" y="167" font-family="'Segoe UI', sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">Taille du message ATT</text>
+
+      <rect x="196" y="122" width="178" height="58" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="285" y="139" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#0c4a6e" text-anchor="middle">L2CAP CID (o.09..10)</text>
+      <text x="285" y="153" font-family="Consolas, monospace" font-size="7.5" fill="#0369a1" text-anchor="middle">2 octets (Little Endian)</text>
+      <text x="285" y="167" font-family="'Segoe UI', sans-serif" font-size="7.1" font-weight="bold" fill="#0369a1" text-anchor="middle">0x0004 = Protocole ATT</text>
+
+      <rect x="380" y="122" width="174" height="58" rx="4" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2"/>
+      <text x="467" y="139" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#6b21a8" text-anchor="middle">ATT Opcode (o.11)</text>
+      <text x="467" y="153" font-family="Consolas, monospace" font-size="7.5" fill="#7e22ce" text-anchor="middle">1 octet (uint8)</text>
+      <text x="467" y="167" font-family="'Segoe UI', sans-serif" font-size="7.1" font-weight="bold" fill="#6b21a8" text-anchor="middle">0x1B = Notification GATT</text>
+
+      <rect x="560" y="122" width="186" height="58" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+      <text x="653" y="139" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#9a3412" text-anchor="middle">Attribute Handle (o.12..13)</text>
+      <text x="653" y="153" font-family="Consolas, monospace" font-size="7.5" fill="#c2410c" text-anchor="middle">2 octets (Little Endian)</text>
+      <text x="653" y="167" font-family="'Segoe UI', sans-serif" font-size="7.1" fill="#7c2d12" text-anchor="middle">Index GATT de 0x2A19</text>
+
+      <rect x="752" y="122" width="182" height="58" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="843" y="139" font-family="'Segoe UI', sans-serif" font-size="8.2" font-weight="bold" fill="#14532d" text-anchor="middle">Attribute Value (o.14)</text>
+      <text x="843" y="153" font-family="Consolas, monospace" font-size="7.5" fill="#15803d" text-anchor="middle">1 octet (uint8)</text>
+      <text x="843" y="167" font-family="'Segoe UI', sans-serif" font-size="7.3" font-weight="bold" fill="#15803d" text-anchor="middle">Niveau Batterie (0..100 %)</text>
+
+      <text x="475" y="203" font-family="'Segoe UI', sans-serif" font-size="7.8" fill="#475569" text-anchor="middle">
+        Débit radio BLE 1M PHY = 1 Mbit/s (1 &mu;s/bit) &bull; CRCInit de cette connexion = 0x2B4D6F
+      </text>
+    </svg>
+    <div class="figure-caption">Figure 2 — Anatomie d'une trame BLE Data Channel transportant une Notification GATT Battery Level (18 octets).</div>
+  </div>
+
+  <p><strong>Trame fictive capturée (octets <code>00</code> à <code>17</code> en hexadécimal) :</strong></p>
+  <div class="frame-dump">
+    AA &nbsp; C4 91 4A 62 &nbsp; 02 08 &nbsp; 04 00 &nbsp; 04 00 &nbsp; <span class="hl">1B</span> &nbsp; <span class="hl">15 00</span> &nbsp; <span class="hl">52</span> &nbsp; 86 BB E0
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q4.1 — Couche Liaison &amp; L2CAP :</strong> Relever le Préambule, reconstituer l'<strong>Access Address</strong> 32 bits (Little Endian), la <strong>longueur du Payload PDU</strong> (octet 06) et vérifier que le <strong>L2CAP CID</strong> (o.09..10) correspond bien au protocole ATT.</div>
+    <span class="q-pts">1,5 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q4.2 — Décodage ATT / GATT (o.11..14) :</strong> Compléter le tableau ci-dessous pour décoder la mesure transmise au Central.</div>
+    <span class="q-pts">1,5 pt</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%;">Champ ATT</th>
+        <th style="width:20%;">Octets bruts</th>
+        <th style="width:22%;">Boutisme / Type</th>
+        <th style="width:34%;">Valeur décodée et signification</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>ATT Opcode</strong> (o.11)</td><td style="height:26px;"></td><td>uint8</td><td></td></tr>
+      <tr><td><strong>Attribute Handle</strong> (o.12..13)</td><td style="height:26px;"></td><td>Little Endian (uint16)</td><td></td></tr>
+      <tr><td><strong>Attribute Value</strong> (o.14)</td><td style="height:26px;"></td><td>uint8 (0..100 %)</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q4.3 —</strong> Calculer le temps d'occupation radio (<em>Time on Air</em>) de cette trame de <strong>18 octets</strong> à <strong>1 Mbit/s</strong>.</div>
+    <span class="q-pts">0,75 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q4.4 — Contrôle d'intégrité CRC :</strong><br>
+    a) Relever les 3 octets du <strong>CRC-24</strong> dans la trame. En mode connecté BLE, que fait la couche Liaison si 1 bit est corrompu par un parasite ?<br>
+    b) Appliquer le principe du CRC en calculant manuellement le <strong>CRC-4</strong> de l'octet de valeur batterie <strong><code>0x52</code></strong> (<code>0101 0010</code>) avec le polynôme générateur <strong><i>G</i>(<i>x</i>) = <i>x</i><sup>4</sup> + <i>x</i> + 1</strong> (<code>10011</code>). Poser la division binaire modulo 2 (XOR) en ajoutant 4 zéros à droite et donner le reste en binaire et en hexadécimal.</div>
+    <span class="q-pts">1,75 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+</body>
+</html>

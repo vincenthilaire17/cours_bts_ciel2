@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="BTS CIEL - Vincent Hilaire" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Corrigé Professeur — Évaluation BTS CIEL 2 (1h30) : Communications Sans Fil IoT</title>
+
+  <style>
+    @page {
+      margin: 1.1cm 1.2cm;
+      size: A4 portrait;
+    }
+
+    html { color: #1a1a1a; background-color: #f1f5f9; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.48;
+      color: #1e293b;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 28px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      font-size: 9.4pt;
+    }
+
+    @media print {
+      html { background-color: #ffffff; }
+      body { background-color: transparent; color: #000000; font-size: 8.9pt; max-width: 100%; padding: 0; box-shadow: none; }
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; }
+      pre, table, .ans-block, .callout { page-break-inside: avoid; }
+    }
+
+    .btn-bar {
+      position: sticky; top: 8px; z-index: 1000;
+      background: rgba(255,255,255,0.96); padding: 8px 14px; border-radius: 8px;
+      border: 1px solid #f87171; display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px;
+    }
+    .btn { background: #991b1b; color: #fff; border: none; padding: 6px 13px; border-radius: 6px; font-weight: 600; font-size: 8.5pt; cursor: pointer; }
+    .btn:hover { background: #7f1d1d; }
+
+    .exam-banner {
+      background: #991b1b; color: #ffffff; padding: 12px 18px; border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+    }
+    .exam-banner h1 { margin: 0; font-size: 14.5pt; font-weight: 800; }
+    .exam-banner .sub { font-size: 8.8pt; color: #fecaca; margin-top: 2px; }
+    .pill { background: #7f1d1d; border: 1px solid #fca5a5; color: #fff; font-size: 8pt; font-weight: 700; padding: 4px 12px; border-radius: 14px; }
+
+    .part-bar {
+      background: #133857; color: #ffffff; padding: 7px 14px; border-radius: 6px;
+      margin-top: 18px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 10.5pt;
+    }
+    .part-pts { background: #fff; color: #133857; font-size: 8.3pt; font-weight: 800; padding: 2px 10px; border-radius: 12px; }
+
+    .ans-block {
+      border-left: 4px solid #16a34a; background: #f8fafc; padding: 9px 13px; margin: 9px 0; border-radius: 0 6px 6px 0;
+    }
+    .ans-title { font-weight: 700; color: #0b3c5d; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .pts { color: #15803d; font-weight: 700; font-size: 0.9em; }
+
+    table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 8.6pt; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #133857; color: #ffffff; }
+    tr:nth-child(even) td { background: #f1f5f9; }
+
+    code { font-family: Consolas, monospace; background: #e2e8f0; padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 10px 13px; border-radius: 6px; font-family: Consolas, monospace; font-size: 8.2pt; line-height: 1.42; overflow-x: auto; }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .callout { border-radius: 6px; padding: 9px 13px; margin: 10px 0; font-size: 8.8pt; border-left: 4px solid #0284c7; background: #f0f9ff; color: #0c4a6e; }
+    p { margin: 0.35em 0; }
+    ul { margin: 0.3em 0; padding-left: 1.35em; }
+  </style>
+</head>
+<body>
+
+  <div class="btn-bar no-print">
+    <span style="font-weight:700; color:#991b1b; font-size:9pt;">CORRIGÉ PROFESSEUR — Évaluation Sans Fil IoT BTS CIEL 2 (/20)</span>
+    <button class="btn" onclick="window.print()">Imprimer / Exporter PDF</button>
+  </div>
+
+  <div class="exam-banner">
+    <div>
+      <h1>CORRIGÉ PROFESSEUR — Communications Sans Fil IoT &amp; Systèmes Embarqués</h1>
+      <div class="sub">BTS CIEL Option B — 2<sup>e</sup> Année &bull; Durée 1h30 &bull; Barème détaillé sur 20 points</div>
+    </div>
+    <span class="pill">CORRIGÉ PROF</span>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- CORRIGE PARTIE 1                                                          -->
+  <!-- ========================================================================= -->
+  <div class="part-bar">
+    <span>CORRIGÉ PARTIE 1 — Cahier des Charges &amp; Choix Technologiques</span>
+    <span class="part-pts">4,5 points</span>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q1.1 — Tableau de choix technologiques</span><span class="pts">2 pts (0,5 pt / ligne)</span></div>
+    <table>
+      <thead>
+        <tr><th style="width:22%;">Sous-système</th><th style="width:23%;">Technologie retenue</th><th style="width:55%;">Justifications techniques attendues</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>A. Balises d'allées</strong></td>
+          <td><strong>BLE Beacon (Broadcast)</strong></td>
+          <td>Diffusion unidirectionnelle sans connexion ni appairage (<code>ADV_NONCONN_IND</code>, champs Major/Minor) ; portée &lt; 15 m ; très faible consommation (&gt; 1 an sur CR2032).</td>
+        </tr>
+        <tr>
+          <td><strong>B. Sonde maintenance</strong></td>
+          <td><strong>BLE GATT (Connecté)</strong></td>
+          <td>Communication bidirectionnelle point-à-point avec smartphone (portée 5 m) ; support natif de la lecture (<code>Read</code>), des notifications (<code>Notify</code>) et de l'écriture de seuil (<code>Write</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>C. Cuves extérieures</strong></td>
+          <td><strong>LoRaWAN (868 MHz)</strong></td>
+          <td>Longue portée sub-GHz (1,8 km sans infrastructure Wi-Fi/4G) ; très faible payload (5 octets toutes les 15 min) compatible Duty Cycle 1 % ; ultra-basse consommation (&gt; 5 ans sur pile AA).</td>
+        </tr>
+        <tr>
+          <td><strong>D. Caméra de quai</strong></td>
+          <td><strong>Wi-Fi (IEEE 802.11)</strong></td>
+          <td>Seule technologie supportant un débit vidéo continu de 4 Mbit/s ; portée 20 m en local ; alimentation secteur 230 V disponible (la forte conso Wi-Fi n'est pas limitante).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q1.2 — Différence BLE Beacon vs BLE GATT &amp; risque sans PIN</span><span class="pts">1,5 pt</span></div>
+    <ul>
+      <li><strong>BLE Beacon :</strong> mode <em>Broadcast</em> sans connexion (<code>ADV_NONCONN_IND</code>), données encapsulées directement dans la trame d'Advertising (ex. <em>Manufacturer Data</em>), lisible simultanément par tous les récepteurs.</li>
+      <li><strong>BLE GATT :</strong> mode connecté point-à-point (annonce <code>ADV_IND</code> suivie de <code>CONNECT_IND</code>), données structurées hiérarchiquement en <strong>Services</strong> et <strong>Caractéristiques</strong> (<code>Read/Write/Notify</code>).</li>
+      <li><strong>Risque cybersécurité sans PIN (Security Mode 1 Level 1) :</strong> n'importe quel smartphone à portée peut se connecter en clair (écoute passive / lecture ou modification non autorisée de seuil) et bloquer l'accès au technicien (déni de service car 1 seul Central connecté à la fois).</li>
+    </ul>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q1.3 — Bilan de liaison LoRa SF9</span><span class="pts">1 pt</span></div>
+    <p><strong>Formule :</strong> <i>Marge</i> = <i>RSSI</i> &minus; <i>S</i><sub>RX</sub> = (&minus;116) &minus; (&minus;130) = <strong>+14 dB</strong>.</p>
+    <p><strong>Conclusion :</strong> +14 dB &ge; 10 dB (marge minimale exigée) &rarr; <strong>la liaison LoRa 868 MHz est validée</strong> avec 4 dB de marge supplémentaire.</p>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- CORRIGE PARTIE 2                                                          -->
+  <!-- ========================================================================= -->
+  <div class="part-bar">
+    <span>CORRIGÉ PARTIE 2 — Étude Énergétique &amp; Autonomie LoRaWAN</span>
+    <span class="part-pts">5 points</span>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q2.1 — Calcul des courants par phase (<i>R</i><sub>shunt</sub> = 10 &Omega;)</span><span class="pts">1 pt</span></div>
+    <ul>
+      <li><i>I</i><sub>1</sub> = 150 mV / 10 &Omega; = <strong>15 mA</strong> (15 000 &mu;A)</li>
+      <li><i>I</i><sub>TX</sub> = 800 mV / 10 &Omega; = <strong>80 mA</strong> (80 000 &mu;A)</li>
+      <li><i>I</i><sub>RX</sub> = 200 mV / 10 &Omega; = <strong>20 mA</strong> (20 000 &mu;A)</li>
+    </ul>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q2.2 — Produits <i>I</i><sub>k</sub> &times; <i>t</i><sub>k</sub> et courant moyen <i>I</i><sub>moyen</sub></span><span class="pts">1,5 pt</span></div>
+    <ul>
+      <li><strong>Phase active (0,25 s) :</strong> (15 000 &times; 0,04) + (80 000 &times; 0,16) + (20 000 &times; 0,05) = 600 + 12 800 + 1 000 = <strong>14 400 &mu;A&middot;s</strong> (soit 4,00 &mu;Ah).</li>
+      <li><strong>Phase veille (899,75 s) :</strong> 15 &mu;A &times; 899,75 s = <strong>13 496,25 &mu;A&middot;s</strong> (soit 3,75 &mu;Ah).</li>
+      <li><strong>Total cycle :</strong> 14 400 + 13 496,25 = <strong>27 896,25 &mu;A&middot;s</strong>.</li>
+      <li><strong>Courant moyen :</strong> <i>I</i><sub>moyen</sub> = 27 896,25 / 900 = <strong>31,00 &mu;A = 0,031 mA</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q2.3 — Autonomie prévisionnelle sur pile 2 400 mAh (&eta; = 0,80)</span><span class="pts">1,5 pt</span></div>
+    <ul>
+      <li>Capacité utile : 2 400 &times; 0,80 = <strong>1 920 mAh</strong>.</li>
+      <li><i>T</i><sub>heures</sub> = 1 920 / 0,031 = <strong>61 935 heures</strong>.</li>
+      <li><i>T</i><sub>années</sub> = 61 935 / 8 760 = <strong>7,07 ans</strong> (&gt; 5 ans &rarr; <strong>cahier des charges respecté</strong>).</li>
+    </ul>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q2.4 — Chute de tension anti-BOR</span><span class="pts">1 pt</span></div>
+    <p>&Delta;<i>V</i> = <i>R</i><sub>i</sub> &times; <i>I</i><sub>TX</sub> = 10 &Omega; &times; 0,080 A = <strong>0,80 V</strong>. Si la pile faiblit (ex. 3,3 V &minus; 0,8 V = 2,5 V), la tension chute sous le seuil de tension minimale du microcontrôleur (<strong>Brown-Out Reset / BOR</strong>), provoquant un redémarrage en boucle lors de chaque émission. <strong>Parade :</strong> souder un <strong>condensateur réservoir Low-ESR (220 à 470 &mu;F)</strong> en parallèle d'un <strong>100 nF céramique</strong> au plus près des broches d'alimentation.</p>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- CORRIGE PARTIE 3                                                          -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="part-bar">
+    <span>CORRIGÉ PARTIE 3 — Analyse &amp; Commentaire du Firmware BLE GATT</span>
+    <span class="part-pts">5 points</span>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q3.1 — Commentaires attendus pour les repères [1] à [5]</span><span class="pts">2,5 pts (0,5 pt / repère)</span></div>
+    <ul>
+      <li><strong>[1] :</strong> Déclaration du <strong>Service GATT</strong> standard <em>Battery Service</em> (<code>0x180F</code>) et de la <strong>Caractéristique</strong> <em>Battery Level</em> (<code>0x2A19</code>, 1 octet non signé) accessible en lecture (<code>BLERead</code>) et en notification automatique (<code>BLENotify</code>).</li>
+      <li><strong>[2] :</strong> Initialisation du module radio BLE ; en cas d'échec, affichage d'un message d'erreur série puis <strong>blocage définitif</strong> dans une boucle infinie <code>while (1);</code>.</li>
+      <li><strong>[3] :</strong> Démarrage de la diffusion périodique des trames d'<strong>Advertising connectables (<code>ADV_IND</code>)</strong> pour rendre la sonde visible des appareils Central.</li>
+      <li><strong>[4] :</strong> Temporisation <strong>non bloquante</strong> de 200 ms via <code>millis()</code> (préférée à <code>delay(200)</code> afin de ne pas bloquer la pile radio BLE pendant la connexion).</li>
+      <li><strong>[5] :</strong> Lecture de la tension analogique sur <code>A0</code> par l'<strong>ADC 10 bits</strong> (entier 0 à 1 023) puis conversion linéaire en pourcentage de <strong>0 à 100 %</strong> via <code>map()</code>.</li>
+    </ul>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q3.2 — Filtre anti-doublons &amp; calcul ADC pour 820</span><span class="pts">1,5 pt</span></div>
+    <ul>
+      <li><strong>Intérêt du test <code>batteryLevel != oldBatteryLevel</code> :</strong> n'émettre une notification BLE que lorsque la valeur change réellement, réduisant fortement la consommation radio et l'encombrement du canal 2,4 GHz.</li>
+      <li><strong>Calcul pour <code>battery = 820</code> :</strong> <code>batteryLevel</code> = &lfloor;(820 &times; 100) / 1023&rfloor; = &lfloor;80,15&rfloor; = <strong>80 %</strong>.</li>
+      <li><strong>Tension sur <code>A0</code> (<i>V</i><sub>ref</sub> = 3,3 V) :</strong> <i>V</i><sub>A0</sub> = (820 / 1023) &times; 3,3 = <strong>2,65 V</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q3.3 — Sécurisation BLE industrielle</span><span class="pts">1 pt</span></div>
+    <p>Appairage <strong>LE Secure Connections (LESC — ECDH P-256)</strong> avec authentification par <strong>Passkey Entry</strong> (code PIN à 6 chiffres) + <strong>Bonding</strong> et chiffrement <strong>AES-128-CCM</strong>.</p>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- CORRIGE PARTIE 4                                                          -->
+  <!-- ========================================================================= -->
+  <div class="part-bar">
+    <span>CORRIGÉ PARTIE 4 — Décodage de la Trame BLE Connectée &amp; CRC</span>
+    <span class="part-pts">5,5 points</span>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q4.1 — Couche Liaison &amp; L2CAP (octets 00 à 10)</span><span class="pts">1,5 pt</span></div>
+    <ul>
+      <li><strong>Préambule (o.00) :</strong> <code>0xAA</code>.</li>
+      <li><strong>Access Address (o.01..04, Little Endian) :</strong> <code>C4 91 4A 62</code> &rArr; <strong><code>0x624A91C4</code></strong>.</li>
+      <li><strong>Longueur Payload PDU (o.06) :</strong> <code>0x08</code> = <strong>8 octets</strong> (4 o. L2CAP + 4 o. ATT).</li>
+      <li><strong>L2CAP CID (o.09..10, Little Endian) :</strong> <code>04 00</code> &rArr; <strong><code>0x0004</code></strong> (canal logique ATT confirmé).</li>
+    </ul>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q4.2 — Décodage ATT / GATT (octets 11 à 14)</span><span class="pts">1,5 pt</span></div>
+    <table>
+      <thead>
+        <tr><th>Champ ATT</th><th>Octets bruts</th><th>Boutisme / Type</th><th>Valeur décodée et signification</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>ATT Opcode</strong> (o.11)</td><td><code>1B</code></td><td>uint8</td><td><code>0x1B</code> = <strong>Handle Value Notification</strong> (<code>BLENotify</code>)</td></tr>
+        <tr><td><strong>Attribute Handle</strong> (o.12..13)</td><td><code>15 00</code></td><td>Little Endian (uint16)</td><td><code>0x0015</code> (21) = index GATT de <code>Battery Level (0x2A19)</code></td></tr>
+        <tr><td><strong>Attribute Value</strong> (o.14)</td><td><code>52</code></td><td>uint8</td><td><code>0x52</code> = (5 &times; 16) + 2 = <strong>82 %</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q4.3 — Time on Air (18 octets à 1 Mbit/s)</span><span class="pts">0,75 pt</span></div>
+    <p>18 octets = 18 &times; 8 = <strong>144 bits</strong> &rArr; à 1 Mbit/s (1 &mu;s/bit) : <strong><i>T</i><sub>air</sub> = 144 &mu;s (0,144 ms)</strong>.</p>
+  </div>
+
+  <div class="ans-block">
+    <div class="ans-title"><span>Q4.4 — CRC-24 BLE &amp; Calcul manuel CRC-4 sur <code>0x52</code></span><span class="pts">1,75 pt</span></div>
+    <p><strong>a) CRC-24 (0,5 pt) :</strong> Octets 15..17 = <strong><code>86 BB E0</code></strong> (<code>0x86BBE0</code>). En mode connecté, si un bit est corrompu, le récepteur n'acquitte pas la trame et la couche Liaison demande une <strong>retransmission automatique</strong> au rendez-vous suivant.</p>
+    <p><strong>b) Calcul manuel CRC-4 sur <code>0x52</code> (<code>0101 0010</code>) avec <code>10011</code> (1,25 pt) :</strong></p>
+    <pre><code>Message + 4 zéros :  010100100000
+XOR 10011 (pos 1) :   10011
+                     ------------
+                     000111100000
+XOR 10011 (pos 3) :     10011
+                     ------------
+                     000011010000
+XOR 10011 (pos 4) :      10011
+                     ------------
+                     000001001000
+XOR 10011 (pos 5) :       10011
+                     ------------
+Reste final (4 b) :       00100  &rArr;  CRC-4 = 0100 (0x4)</code></pre>
+  </div>
+
+  <div class="callout">
+    <strong>Vérification Python du CRC-24 BLE réel (<code>CRCInit = 0x2B4D6F</code>) :</strong>
+    <code>pdu = [0x02, 0x08, 0x04, 0x00, 0x04, 0x00, 0x1B, 0x15, 0x00, 0x52]</code> &rarr; résultat exact = <strong><code>0x86BBE0</code></strong>.
+  </div>
+
+</body>
+</html>
