@@ -359,7 +359,7 @@
   <!-- ========================================================================= -->
   <div class="part-bar">
     <span>PARTIE 1 — Analyse du Cahier des Charges &amp; Choix Technologiques Sans Fil</span>
-    <span class="part-pts">4,5 points</span>
+    <span class="part-pts">5 points</span>
   </div>
 
   <p>Le bureau d'études doit sélectionner, pour chacun des 4 sous-systèmes ci-dessous, la technologie la plus pertinente parmi : <strong>Wi-Fi (IEEE 802.11)</strong>, <strong>BLE Beacon (Broadcast)</strong>, <strong>BLE GATT (Connecté)</strong> et <strong>LoRaWAN (868 MHz)</strong>.</p>
@@ -403,7 +403,7 @@
 
   <div class="q-row">
     <div class="q-text"><strong>Q1.2 —</strong> Expliquer la différence architecturale entre <strong>BLE Beacon</strong> et <strong>BLE GATT</strong> (type de trame d'annonce, liaison point-à-point, structuration des données). Quel risque cybersécurité majeur apparaît si le sous-système B accepte les connexions sans code PIN ?</div>
-    <span class="q-pts">1,5 pt</span>
+    <span class="q-pts">2 pts</span>
   </div>
   <div class="answer-box">
     <div class="write-line"></div>
@@ -426,7 +426,7 @@
   <div class="page-break"></div>
   <div class="part-bar">
     <span>PARTIE 2 — Étude Énergétique &amp; Calcul d'Autonomie du Capteur LoRaWAN</span>
-    <span class="part-pts">5 points</span>
+    <span class="part-pts">5,5 points</span>
   </div>
 
   <div class="callout">
@@ -547,7 +547,7 @@
 
   <div class="q-row">
     <div class="q-text"><strong>Q2.2 —</strong> Calculer le produit <i>I</i><sub>k</sub> &times; <i>t</i><sub>k</sub> (en <strong>&mu;A&middot;s</strong>) pour la phase active totale puis pour la phase de veille (899,75 s à 15 &mu;A). En déduire le <strong>courant moyen <i>I</i><sub>moyen</sub></strong> (en &mu;A et en mA) sur le cycle de 900 s.</div>
-    <span class="q-pts">1,5 pt</span>
+    <span class="q-pts">2 pts</span>
   </div>
   <div class="answer-box">
     <div class="write-line"></div>
@@ -669,7 +669,7 @@ BLEUnsignedCharCharacteristic batteryLevelChar(<span class="str">"2A19"</span>, 
   <div class="page-break"></div>
   <div class="part-bar">
     <span>PARTIE 4 — Décodage d'une Trame BLE Connectée (Notification GATT) &amp; CRC</span>
-    <span class="part-pts">5,5 points</span>
+    <span class="part-pts">4,5 points</span>
   </div>
 
   <p>Lorsqu'un technicien est connecté à <code>"SondeMaint01"</code>, un sniffer radio capture la trame de <strong>18 octets</strong> émise par <code>batteryLevelChar.writeValue(batteryLevel)</code> (Figure 2). Tous les champs multi-octets de la pile BLE (Access Address, L2CAP, Handle) sont transmis en <strong>Little Endian</strong> (octet de poids faible en premier).</p>
@@ -787,15 +787,10 @@ BLEUnsignedCharCharacteristic batteryLevelChar(<span class="str">"2A19"</span>, 
   </div>
 
   <div class="q-row">
-    <div class="q-text"><strong>Q4.4 — Contrôle d'intégrité CRC :</strong><br>
-    a) Relever les 3 octets du <strong>CRC-24</strong> dans la trame. En mode connecté BLE, que fait la couche Liaison si 1 bit est corrompu par un parasite ?<br>
-    b) Appliquer le principe du CRC en calculant manuellement le <strong>CRC-4</strong> de l'octet de valeur batterie <strong><code>0x52</code></strong> (<code>0101 0010</code>) avec le polynôme générateur <strong><i>G</i>(<i>x</i>) = <i>x</i><sup>4</sup> + <i>x</i> + 1</strong> (<code>10011</code>). Poser la division binaire modulo 2 (XOR) en ajoutant 4 zéros à droite et donner le reste en binaire et en hexadécimal.</div>
-    <span class="q-pts">1,75 pt</span>
+    <div class="q-text"><strong>Q4.4 — Contrôle d'intégrité CRC-24 :</strong> Relever les 3 octets du <strong>CRC-24</strong> dans la trame. En mode connecté BLE, que fait la couche Liaison si 1 bit est corrompu par un parasite ?</div>
+    <span class="q-pts">0,75 pt</span>
   </div>
   <div class="answer-box">
-    <div class="write-line"></div>
-    <div class="write-line"></div>
-    <div class="write-line"></div>
     <div class="write-line"></div>
     <div class="write-line"></div>
   </div>

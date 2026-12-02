@@ -96,7 +96,7 @@
   <!-- ========================================================================= -->
   <div class="part-bar">
     <span>CORRIGÉ PARTIE 1 — Cahier des Charges &amp; Choix Technologiques</span>
-    <span class="part-pts">4,5 points</span>
+    <span class="part-pts">5 points</span>
   </div>
 
   <div class="ans-block">
@@ -131,7 +131,7 @@
   </div>
 
   <div class="ans-block">
-    <div class="ans-title"><span>Q1.2 — Différence BLE Beacon vs BLE GATT &amp; risque sans PIN</span><span class="pts">1,5 pt</span></div>
+    <div class="ans-title"><span>Q1.2 — Différence BLE Beacon vs BLE GATT &amp; risque sans PIN</span><span class="pts">2 pts</span></div>
     <ul>
       <li><strong>BLE Beacon :</strong> mode <em>Broadcast</em> sans connexion (<code>ADV_NONCONN_IND</code>), données encapsulées directement dans la trame d'Advertising (ex. <em>Manufacturer Data</em>), lisible simultanément par tous les récepteurs.</li>
       <li><strong>BLE GATT :</strong> mode connecté point-à-point (annonce <code>ADV_IND</code> suivie de <code>CONNECT_IND</code>), données structurées hiérarchiquement en <strong>Services</strong> et <strong>Caractéristiques</strong> (<code>Read/Write/Notify</code>).</li>
@@ -150,7 +150,7 @@
   <!-- ========================================================================= -->
   <div class="part-bar">
     <span>CORRIGÉ PARTIE 2 — Étude Énergétique &amp; Autonomie LoRaWAN</span>
-    <span class="part-pts">5 points</span>
+    <span class="part-pts">5,5 points</span>
   </div>
 
   <div class="ans-block">
@@ -163,7 +163,7 @@
   </div>
 
   <div class="ans-block">
-    <div class="ans-title"><span>Q2.2 — Produits <i>I</i><sub>k</sub> &times; <i>t</i><sub>k</sub> et courant moyen <i>I</i><sub>moyen</sub></span><span class="pts">1,5 pt</span></div>
+    <div class="ans-title"><span>Q2.2 — Produits <i>I</i><sub>k</sub> &times; <i>t</i><sub>k</sub> et courant moyen <i>I</i><sub>moyen</sub></span><span class="pts">2 pts</span></div>
     <ul>
       <li><strong>Phase active (0,25 s) :</strong> (15 000 &times; 0,04) + (80 000 &times; 0,16) + (20 000 &times; 0,05) = 600 + 12 800 + 1 000 = <strong>14 400 &mu;A&middot;s</strong> (soit 4,00 &mu;Ah).</li>
       <li><strong>Phase veille (899,75 s) :</strong> 15 &mu;A &times; 899,75 s = <strong>13 496,25 &mu;A&middot;s</strong> (soit 3,75 &mu;Ah).</li>
@@ -225,7 +225,7 @@
   <!-- ========================================================================= -->
   <div class="part-bar">
     <span>CORRIGÉ PARTIE 4 — Décodage de la Trame BLE Connectée &amp; CRC</span>
-    <span class="part-pts">5,5 points</span>
+    <span class="part-pts">4,5 points</span>
   </div>
 
   <div class="ans-block">
@@ -258,22 +258,8 @@
   </div>
 
   <div class="ans-block">
-    <div class="ans-title"><span>Q4.4 — CRC-24 BLE &amp; Calcul manuel CRC-4 sur <code>0x52</code></span><span class="pts">1,75 pt</span></div>
-    <p><strong>a) CRC-24 (0,5 pt) :</strong> Octets 15..17 = <strong><code>86 BB E0</code></strong> (<code>0x86BBE0</code>). En mode connecté, si un bit est corrompu, le récepteur n'acquitte pas la trame et la couche Liaison demande une <strong>retransmission automatique</strong> au rendez-vous suivant.</p>
-    <p><strong>b) Calcul manuel CRC-4 sur <code>0x52</code> (<code>0101 0010</code>) avec <code>10011</code> (1,25 pt) :</strong></p>
-    <pre><code>Message + 4 zéros :  010100100000
-XOR 10011 (pos 1) :   10011
-                     ------------
-                     000111100000
-XOR 10011 (pos 3) :     10011
-                     ------------
-                     000011010000
-XOR 10011 (pos 4) :      10011
-                     ------------
-                     000001001000
-XOR 10011 (pos 5) :       10011
-                     ------------
-Reste final (4 b) :       00100  &rArr;  CRC-4 = 0100 (0x4)</code></pre>
+    <div class="ans-title"><span>Q4.4 — Contrôle d'intégrité CRC-24 BLE</span><span class="pts">0,75 pt</span></div>
+    <p>Octets 15..17 = <strong><code>86 BB E0</code></strong> (<code>0x86BBE0</code>). En mode connecté, si un bit est corrompu, le récepteur n'acquitte pas la trame et la couche Liaison demande une <strong>retransmission automatique</strong> au rendez-vous suivant.</p>
   </div>
 
   <div class="callout">
