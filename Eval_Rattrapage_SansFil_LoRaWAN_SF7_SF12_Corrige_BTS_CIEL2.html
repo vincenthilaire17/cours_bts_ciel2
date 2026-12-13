@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORRIGÉ — Évaluation de Rattrapage BTS CIEL 2 : LoRaWAN SF7 / SF12, Débit, Duty Cycle, Énergie &amp; Trame</title>
+  <style>
+    @page { margin: 1.1cm 1.2cm; size: A4 portrait; }
+    html { background-color: #f1f5f9; }
+    body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.45; color: #1e293b; max-width: 960px; margin: 0 auto; padding: 20px 28px; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,0.08); font-size: 9.5pt; }
+    @media print { html { background: #fff; } body { box-shadow: none; padding: 0; max-width: 100%; font-size: 8.9pt; } .no-print { display: none !important; } .page-break { page-break-before: always; } table, .ans { page-break-inside: avoid; } }
+    .btn-bar { position: sticky; top: 8px; z-index: 10; background: rgba(255,255,255,0.96); padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .btn { background: #7f1d1d; color: #fff; border: none; padding: 6px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .banner { background: #7f1d1d; color: #fff; padding: 12px 18px; border-radius: 8px; margin-bottom: 12px; }
+    .banner h1 { margin: 0; font-size: 14pt; }
+    .banner .sub { color: #fecaca; font-size: 8.8pt; }
+    .part-bar { background: #133857; color: #fff; padding: 7px 14px; border-radius: 6px; margin-top: 18px; margin-bottom: 8px; display: flex; justify-content: space-between; font-weight: 700; font-size: 10.4pt; }
+    .pts { background: #fff; color: #133857; font-size: 8.4pt; font-weight: 800; padding: 2px 10px; border-radius: 12px; }
+    .q { font-weight: 700; margin-top: 10px; color: #133857; display: flex; justify-content: space-between; }
+    .q span { border: 1px solid #94a3b8; font-size: 7.8pt; padding: 1px 7px; border-radius: 5px; color: #0f172a; }
+    .ans { border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; background: #f0fdf4; border-radius: 5px; padding: 6px 11px; margin: 4px 0 8px 0; }
+    .bareme { font-size: 8pt; color: #7f1d1d; font-style: italic; }
+    table { border-collapse: collapse; width: 100%; margin: 6px 0 8px 0; font-size: 8.6pt; }
+    th, td { border: 1px solid #94a3b8; padding: 5px 7px; text-align: left; vertical-align: top; }
+    th { background: #e2e8f0; }
+    td.c, th.c { text-align: center; }
+    .ok { color: #15803d; font-weight: 700; }
+    .ko { color: #b91c1c; font-weight: 700; }
+    code { font-family: Consolas, monospace; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+    p { margin: 0.35em 0; }
+    ul { margin: 0.3em 0; padding-left: 1.3em; }
+  </style>
+</head>
+<body>
+
+  <div class="btn-bar no-print">
+    <span style="font-weight:700; color:#7f1d1d;">BTS CIEL 2 — Rattrapage Sans Fil / LoRaWAN — CORRIGÉ ENSEIGNANT</span>
+    <button class="btn" onclick="window.print()">Imprimer / Exporter PDF</button>
+  </div>
+
+  <div class="banner">
+    <h1>CORRIGÉ &amp; BARÈME — Évaluation de Rattrapage : Communications Sans Fil IoT &amp; LoRaWAN</h1>
+    <div class="sub">Document enseignant — ne pas diffuser aux étudiants • Total : 4,5 + 5 + 5,5 + 5 = 20 points</div>
+  </div>
+
+  <!-- PARTIE 1 -->
+  <div class="part-bar"><span>PARTIE 1 — Cahier des Charges &amp; Choix des Solutions</span><span class="pts">4,5 pts</span></div>
+
+  <div class="q">Q1.1 — Choix technologiques <span>2 pts</span></div>
+  <table>
+    <thead><tr><th class="c" style="width:7%;">Réf.</th><th style="width:20%;">Technologie</th><th>Justifications attendues (2 par ligne)</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><strong>A</strong></td><td><strong>LoRaWAN 868 MHz</strong></td><td>Portée de plusieurs km (3,5 km en zone rurale) sans infrastructure opérateur ; très faible volume (8 octets / 10 min) compatible avec le débit de quelques centaines de bit/s à quelques kbit/s ; très basse consommation (classe A, Deep Sleep) &rArr; plusieurs années sur pile.</td></tr>
+      <tr><td class="c"><strong>B</strong></td><td><strong>BLE Beacon</strong></td><td>Mode diffusion (advertising) sans connexion ni appairage ; portée de 10 m adaptée ; consommation de quelques &micro;A en moyenne &rArr; plusieurs années sur pile bouton.</td></tr>
+      <tr><td class="c"><strong>C</strong></td><td><strong>BLE GATT (connecté)</strong></td><td>Liaison point-à-point avec la tablette à 3 m ; caractéristiques Read / Write / Notify ; appairage sécurisé (Passkey + chiffrement AES-CCM).</td></tr>
+      <tr><td class="c"><strong>D</strong></td><td><strong>Wi-Fi 802.11n/ac</strong></td><td>Débit de 6 Mbit/s continu impossible en BLE (&le; 2 Mbit/s radio) et LoRa (&le; 5,5 kbit/s) ; portée 30 m en intérieur OK ; consommation élevée acceptable car alimentation secteur ; intégration IP native au réseau local.</td></tr>
+    </tbody>
+  </table>
+  <p class="bareme">0,5 pt par ligne : 0,25 technologie + 0,25 pour deux justifications chiffrées.</p>
+
+  <div class="q">Q1.2 — Tableau comparatif <span>1 pt</span></div>
+  <table>
+    <thead><tr><th>Critère</th><th class="c">Wi-Fi</th><th class="c">BLE 5</th><th class="c">LoRaWAN</th></tr></thead>
+    <tbody>
+      <tr><td>Portée typique</td><td class="c">30 – 100 m</td><td class="c">10 – 50 m (jusqu'à ~200 m en Coded PHY)</td><td class="c">2 – 5 km urbain, 10 – 15 km rural</td></tr>
+      <tr><td>Débit radio max</td><td class="c">dizaines à centaines de Mbit/s</td><td class="c">1 Mbit/s (2 Mbit/s en 2M PHY)</td><td class="c">0,3 à 5,5 kbit/s (SF12 &rarr; SF7)</td></tr>
+      <tr><td>Consommation / autonomie</td><td class="c">Élevée (100 – 300 mA TX) : heures/jours</td><td class="c">Faible (5 – 15 mA TX) : mois/années</td><td class="c">Très faible en moyenne (&micro;A) : 5 – 10 ans</td></tr>
+      <tr><td>Topologie</td><td class="c">Étoile (point d'accès)</td><td class="c">Point-à-point / diffusion (mesh possible)</td><td class="c">Étoile d'étoiles (nœuds &rarr; passerelles &rarr; serveur réseau)</td></tr>
+    </tbody>
+  </table>
+  <p class="bareme">0,25 pt par ligne correcte (ordres de grandeur acceptés).</p>
+
+  <div class="q">Q1.3 — Bilan de liaison <span>1,5 pt</span></div>
+  <div class="ans">
+    <i>M</i> = RSSI &minus; <i>S</i><sub>RX</sub><br/>
+    SF7 : <i>M</i> = &minus;126 &minus; (&minus;123) = <span class="ko">&minus;3 dB</span> &rArr; signal inférieur à la sensibilité : <strong>liaison impossible</strong>.<br/>
+    SF12 : <i>M</i> = &minus;126 &minus; (&minus;137) = <span class="ok">+11 dB &ge; 10 dB</span> &rArr; liaison fiable.<br/>
+    Intermédiaires : SF10 &rarr; 6 dB ; SF11 &rarr; 8,5 dB (insuffisants). <strong>Plus petit SF valable : SF12.</strong>
+  </div>
+  <p class="bareme">0,5 SF7 + 0,5 SF12 + 0,5 justification du choix SF12.</p>
+
+  <!-- PARTIE 2 -->
+  <div class="part-bar"><span>PARTIE 2 — Débit, Time on Air &amp; Duty Cycle</span><span class="pts">5 pts</span></div>
+
+  <div class="q">Q2.1 — Durée symbole <span>1 pt</span></div>
+  <div class="ans">
+    SF7 : <i>T</i><sub>s</sub> = 2<sup>7</sup> / 125 000 = 128 / 125 000 = <strong>1,024 ms</strong><br/>
+    SF12 : <i>T</i><sub>s</sub> = 2<sup>12</sup> / 125 000 = 4 096 / 125 000 = <strong>32,768 ms</strong><br/>
+    Rapport = 2<sup>12</sup> / 2<sup>7</sup> = 2<sup>5</sup> = <strong>32</strong> : chaque SF supplémentaire double la durée du symbole.
+  </div>
+
+  <div class="q">Q2.2 — Débit binaire utile <span>1 pt</span></div>
+  <div class="ans">
+    SF7 : <i>R</i><sub>b</sub> = 7 &times; (125 000 / 128) &times; 0,8 = <strong>5 468,75 bit/s &asymp; 5,47 kbit/s</strong><br/>
+    SF12 : <i>R</i><sub>b</sub> = 12 &times; (125 000 / 4 096) &times; 0,8 = <strong>292,97 bit/s &asymp; 293 bit/s</strong><br/>
+    Rapport <i>R</i><sub>b,SF7</sub> / <i>R</i><sub>b,SF12</sub> &asymp; <strong>18,7</strong>.<br/>
+    Un SF élevé étale chaque bit sur un symbole plus long (plus d'énergie par bit, gain de traitement) : le récepteur décode sous le bruit (meilleure sensibilité, donc portée), mais on transmet moins de bits par seconde.
+  </div>
+
+  <div class="q">Q2.3 — Time on Air (PL = 21 octets) <span>1,5 pt</span></div>
+  <table>
+    <thead><tr><th>Grandeur</th><th class="c">SF7 (DE = 0)</th><th class="c">SF12 (DE = 1)</th></tr></thead>
+    <tbody>
+      <tr><td><i>T</i><sub>s</sub></td><td class="c">1,024 ms</td><td class="c">32,768 ms</td></tr>
+      <tr><td><i>T</i><sub>preamble</sub> = 12,25 &times; <i>T</i><sub>s</sub></td><td class="c">12,544 ms</td><td class="c">401,408 ms</td></tr>
+      <tr><td>Numérateur 8&middot;21 &minus; 4&middot;SF + 28 + 16</td><td class="c">168 &minus; 28 + 44 = 184</td><td class="c">168 &minus; 48 + 44 = 164</td></tr>
+      <tr><td>Dénominateur 4&middot;(SF &minus; 2&middot;DE)</td><td class="c">4 &times; 7 = 28</td><td class="c">4 &times; 10 = 40</td></tr>
+      <tr><td>&lceil; quotient &rceil;</td><td class="c">&lceil; 6,57 &rceil; = 7</td><td class="c">&lceil; 4,1 &rceil; = 5</td></tr>
+      <tr><td>n<sub>payload</sub> = 8 + &lceil;&hellip;&rceil; &times; 5</td><td class="c">8 + 35 = 43</td><td class="c">8 + 25 = 33</td></tr>
+      <tr style="background:#f0fdf4;"><td><strong><i>T</i><sub>payload</sub> (à calculer)</strong></td><td class="c"><strong>43 &times; 1,024 = 44,032 ms</strong></td><td class="c"><strong>33 &times; 32,768 = 1 081,344 ms</strong></td></tr>
+      <tr style="background:#f0fdf4;"><td><strong>ToA (à calculer)</strong></td><td class="c"><strong>12,544 + 44,032 = 56,6 ms</strong></td><td class="c"><strong>401,408 + 1 081,344 = 1 482,8 ms &asymp; 1,48 s</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="bareme">Seules les 2 dernières lignes sont à calculer par l'élève (0,375 pt par case, soit 0,75 pt par colonne). Rapport ToA &asymp; 26,2.</p>
+
+  <div class="q">Q2.4 — Duty cycle nominal (T = 600 s) <span>0,75 pt</span></div>
+  <div class="ans">
+    SF7 : DC = 0,0566 / 600 &times; 100 = <strong>0,0094 %</strong> <span class="ok">&lt; 1 %</span><br/>
+    SF12 : DC = 1,483 / 600 &times; 100 = <strong>0,247 %</strong> <span class="ok">&lt; 1 %</span><br/>
+    Les deux configurations respectent la réglementation, mais SF12 utilise le canal 26 fois plus longtemps (risque de collisions accru).
+  </div>
+
+  <div class="q">Q2.5 — Mode alarme (T = 120 s) <span>0,75 pt</span></div>
+  <div class="ans">
+    SF7 : DC = 0,0566 / 120 &times; 100 = <strong>0,047 %</strong> <span class="ok">conforme</span><br/>
+    SF12 : DC = 1,483 / 120 &times; 100 = <strong>1,24 %</strong> <span class="ko">&gt; 1 % : non conforme</span><br/>
+    <i>T</i><sub>min</sub> SF7 = 0,0566 / 0,01 = <strong>5,66 s</strong> ; <i>T</i><sub>min</sub> SF12 = 1,483 / 0,01 = <strong>148,3 s &asymp; 2 min 29 s</strong><br/>
+    Trames max / heure (36 s d'émission) : SF7 = 36 / 0,0566 &asymp; <strong>636</strong> ; SF12 = 36 / 1,483 &asymp; <strong>24</strong> &rArr; en SF12 il faut une période d'alarme &ge; 2 min 30 s (ex. 3 min).
+  </div>
+
+  <!-- PARTIE 3 -->
+  <div class="page-break"></div>
+  <div class="part-bar"><span>PARTIE 3 — Analyse Énergétique SF7 vs SF12</span><span class="pts">5,5 pts</span></div>
+
+  <div class="q">Q3.1 — Courant d'émission <span>0,75 pt</span></div>
+  <div class="ans">
+    <i>I</i><sub>TX</sub> = <strong>44 mA</strong> dans les deux cas. Le courant dépend de la <strong>puissance d'émission</strong> (+14 dBm, amplificateur PA identique) et non du SF. Le SF ne modifie que la <strong>durée</strong> d'émission (57 ms contre 1 483 ms) : l'énergie <i>E</i> = <i>U</i>&middot;<i>I</i>&middot;<i>t</i> augmente donc proportionnellement au temps.
+  </div>
+
+  <div class="q">Q3.2 — Bilan en quantité d'électricité (capacité consommée) <span>2 pts</span></div>
+  <table>
+    <thead><tr><th>Phase</th><th class="c">I (mA)</th><th class="c">t SF7</th><th class="c">Quantité d'électricité (capacité consommée) Q SF7 (mA&middot;s)</th><th class="c">t SF12</th><th class="c">Quantité d'électricité (capacité consommée) Q SF12 (mA&middot;s)</th></tr></thead>
+    <tbody>
+      <tr><td>Réveil + mesure</td><td class="c">8</td><td class="c">0,030 s</td><td class="c">0,240</td><td class="c">0,030 s</td><td class="c">0,240</td></tr>
+      <tr><td>Émission TX</td><td class="c">44</td><td class="c">0,057 s</td><td class="c">2,508</td><td class="c">1,483 s</td><td class="c">65,252</td></tr>
+      <tr><td>Fenêtre RX1</td><td class="c">12</td><td class="c">0,012 s</td><td class="c">0,144</td><td class="c">0,330 s</td><td class="c">3,960</td></tr>
+      <tr><td><em>Sous-total actif</em></td><td class="c">—</td><td class="c">0,099 s</td><td class="c">2,892</td><td class="c">1,843 s</td><td class="c">69,452</td></tr>
+      <tr><td>Veille</td><td class="c">0,005</td><td class="c">599,901 s</td><td class="c">3,000</td><td class="c">598,157 s</td><td class="c">2,991</td></tr>
+      <tr><td><strong>Total Q<sub>cycle</sub> (capacité consommée / cycle)</strong></td><td class="c">—</td><td class="c">600 s</td><td class="c"><strong>5,892</strong></td><td class="c">600 s</td><td class="c"><strong>72,443</strong></td></tr>
+      <tr><td><strong><i>I</i><sub>moyen</sub></strong></td><td class="c">—</td><td class="c">—</td><td class="c"><strong>9,82 &micro;A</strong></td><td class="c">—</td><td class="c"><strong>120,7 &micro;A</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="bareme">Observation attendue : en SF7, la veille représente ~50 % de la quantité d'électricité (capacité consommée) ; en SF12, l'émission représente ~90 %. Rapport des courants moyens &asymp; 12,3. 1 pt par colonne.</p>
+
+  <div class="q">Q3.3 — Autonomie <span>1 pt</span></div>
+  <div class="ans">
+    Capacité utile : 2 600 &times; 0,80 = 2 080 mAh.<br/>
+    SF7 : 2 080 / 0,00982 &asymp; 211 800 h &asymp; <strong>24,2 ans</strong> (en pratique limitée par la durée de vie de la pile, 10 – 15 ans) <span class="ok">&ge; 5 ans</span>.<br/>
+    SF12 : 2 080 / 0,1207 &asymp; 17 230 h &asymp; <strong>1,97 an</strong> <span class="ko">&lt; 5 ans</span>.<br/>
+    <strong>Conclusion :</strong> SF7 satisfait l'autonomie mais pas la liaison (marge &minus;3 dB, Q1.3) ; SF12 satisfait la liaison mais pas l'autonomie. Le cahier des charges n'est pas respecté en l'état &rArr; il faut modifier la solution.
+  </div>
+
+  <div class="q">Q3.4 — Énergie par message <span>0,75 pt</span></div>
+  <div class="ans">
+    SF7 : <i>E</i><sub>TX</sub> = 3,6 &times; 0,044 &times; 0,057 = <strong>9,03 mJ</strong><br/>
+    SF12 : <i>E</i><sub>TX</sub> = 3,6 &times; 0,044 &times; 1,483 = <strong>234,9 mJ</strong><br/>
+    Rapport = <strong>26</strong> (= rapport des ToA), supérieur au rapport des débits (18,7) du fait du préambule et de l'optimisation bas débit (DE = 1) qui allongent la trame en SF12.
+  </div>
+
+  <div class="q">Q3.5 — Période minimale et solutions <span>1 pt</span></div>
+  <div class="ans">
+    <i>I</i><sub>max</sub> = 2 080 mAh / (5 &times; 8 760 h) = 2 080 / 43 800 = <strong>0,0475 mA = 47,5 &micro;A</strong><br/>
+    Condition : [<i>Q</i><sub>actif</sub> + <i>I</i><sub>veille</sub>&middot;(<i>T</i> &minus; <i>t</i><sub>actif</sub>)] / <i>T</i> &le; <i>I</i><sub>max</sub><br/>
+    &rArr; <i>T</i> &ge; (69,452 &minus; 0,005 &times; 1,843) / (0,0475 &minus; 0,005) = 69,443 / 0,0425 &asymp; <strong>1 634 s &asymp; 27 min</strong> &rArr; on retient <strong>30 min</strong> (autonomie &asymp; 5,4 ans).<br/>
+    Autres solutions (2 attendues) :
+    <ul>
+      <li>Ajouter une <strong>passerelle</strong> plus proche (ou un point haut) pour réduire la distance et pouvoir travailler en SF7–SF9 ;</li>
+      <li>Utiliser une <strong>antenne à gain</strong> (ex. +3 à +6 dBi) ou mieux positionnée, pour gagner de la marge et baisser le SF ;</li>
+      <li>Activer l'<strong>ADR</strong> pour que le réseau choisisse le SF minimal suffisant pour chaque capteur ;</li>
+      <li>Augmenter la <strong>capacité de la pile</strong> (format D LiSOCl<sub>2</sub> 19 Ah) ou ajouter une récupération d'énergie (petit panneau solaire) ;</li>
+      <li>N'émettre que sur <strong>variation significative</strong> du niveau (envoi conditionnel) + trame de vie périodique.</li>
+    </ul>
+  </div>
+
+  <!-- PARTIE 4 -->
+  <div class="page-break"></div>
+  <div class="part-bar"><span>PARTIE 4 — Décodage de la Trame LoRaWAN</span><span class="pts">5 pts</span></div>
+  <p style="font-family:Consolas,monospace; text-align:center; background:#0f172a; color:#38bdf8; padding:8px; border-radius:6px;">40 | 1A 3F 0B 26 | 80 | 2A 00 | 02 | 0A 5F FF EC 0D F2 05 0C | 7B 3E 91 C4</p>
+
+  <div class="q">Q4.1 — MHDR <span>1,25 pt</span></div>
+  <div class="ans">
+    0x40 = <code>0100 0000</code> &rArr; MType = <code>010</code> = <strong>Unconfirmed Data Up</strong> ; RFU = 000 ; Major = 00 (LoRaWAN R1).<br/>
+    Trame <strong>non confirmée</strong> : le capteur n'attend pas d'acquittement &rArr; pas de réémission, pas de trame descendante de la passerelle (qui est elle aussi soumise au duty cycle) &rArr; économie d'énergie et de temps d'antenne. Les fenêtres RX1/RX2 restent toutefois ouvertes (classe A).
+  </div>
+
+  <div class="q">Q4.2 — FHDR <span>2 pts</span></div>
+  <div class="ans">
+    DevAddr : octets 1A 3F 0B 26 en LE &rArr; <strong>0x260B3F1A</strong> (préfixe 0x26 : plage d'adresses attribuée à The Things Network).<br/>
+    FCtrl = 0x80 = <code>1000 0000</code> &rArr; <strong>ADR = 1</strong> (débit adaptatif activé), ADRACKReq = 0, ACK = 0, <strong>FOptsLen = 0</strong> (aucune option MAC, donc pas de champ FOpts).<br/>
+    FCnt : 2A 00 en LE &rArr; 0x002A = <strong>42</strong> (42<sup>e</sup> trame montante depuis l'activation).<br/>
+    Le FCnt (vérifié par le serveur réseau et protégé par le MIC) contre les <strong>attaques par rejeu</strong> (replay attack) : une trame capturée puis réémise avec un compteur déjà utilisé est rejetée.
+  </div>
+
+  <div class="q">Q4.3 — FRMPayload <span>1,75 pt</span></div>
+  <table>
+    <thead><tr><th>Grandeur</th><th>Octets bruts</th><th>Valeur entière</th><th>Valeur physique &amp; interprétation</th></tr></thead>
+    <tbody>
+      <tr><td>Hauteur d'eau</td><td><code>0A 5F</code></td><td>0x0A5F = 2 655</td><td><strong>2 655 mm = 2,655 m</strong></td></tr>
+      <tr><td>Température</td><td><code>FF EC</code></td><td>0xFFEC = 65 516 &rarr; 65 516 &minus; 65 536 = &minus;20</td><td><strong>&minus;2,0 °C</strong> (MSB à 1 &rArr; négatif, complément à 2)</td></tr>
+      <tr><td>Tension pile</td><td><code>0D F2</code></td><td>0x0DF2 = 3 570</td><td><strong>3,570 V</strong> : pile en bon état (nominal 3,6 V)</td></tr>
+      <tr><td>Octet d'état</td><td><code>05</code></td><td><code>0000 0101</code></td><td>b0 = 1 : <strong>pompe P1 en marche</strong> ; b1 = 0 : P2 arrêtée ; b2 = 1 : <strong>alarme niveau haut</strong> ; b3 = 0 : capteur OK</td></tr>
+      <tr><td>Démarrages pompes</td><td><code>0C</code></td><td>12</td><td><strong>12 démarrages</strong> dans l'heure (cyclage important, cohérent avec l'alarme)</td></tr>
+    </tbody>
+  </table>
+  <p class="bareme">0,25 pt par ligne + 0,25 pour la justification du complément à 2 + 0,25 pour l'interprétation (mode alarme &rArr; lien avec Q2.5).</p>
+
+  
+</body>
+</html>

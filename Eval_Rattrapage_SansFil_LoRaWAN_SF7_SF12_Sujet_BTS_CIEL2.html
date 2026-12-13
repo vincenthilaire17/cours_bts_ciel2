@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="BTS CIEL - Vincent Hilaire" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Évaluation de Rattrapage BTS CIEL 2 (1h30) : Choix de Solutions Sans Fil, LoRaWAN SF7 / SF12, Débit, Duty Cycle, Énergie &amp; Trame</title>
+
+  <style>
+    @page { margin: 1.1cm 1.2cm; size: A4 portrait; }
+    html { color: #1a1a1a; background-color: #f1f5f9; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45; color: #1e293b; max-width: 960px; margin: 0 auto; padding: 20px 28px;
+      background-color: #ffffff; box-shadow: 0 4px 16px rgba(0,0,0,0.08); font-size: 9.5pt;
+    }
+    @media print {
+      html { background-color: #ffffff; }
+      body { background-color: transparent; color: #000000; font-size: 8.9pt; max-width: 100%; padding: 0; box-shadow: none; }
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; }
+      pre, table, .figure-box, .callout, .answer-box, .formula-box, .reg-box { page-break-inside: avoid; }
+      h2, h3 { page-break-after: avoid; }
+    }
+    .btn-bar {
+      position: sticky; top: 8px; z-index: 1000; background: rgba(255,255,255,0.96); padding: 8px 14px;
+      border-radius: 8px; border: 1px solid #cbd5e1; display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+    .btn { background: #133857; color: #ffffff; border: none; padding: 6px 13px; border-radius: 6px; font-weight: 600; font-size: 8.5pt; cursor: pointer; }
+    .btn:hover { background: #0b2439; }
+
+    .exam-header { border: 2px solid #133857; border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+    .exam-banner { background: #133857; color: #ffffff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .exam-banner h1 { margin: 0; font-size: 14.5pt; font-weight: 800; letter-spacing: -0.2px; }
+    .exam-banner .sub { font-size: 8.8pt; color: #bae6fd; margin-top: 2px; }
+    .pill-sujet { background: #335c7d; border: 1px solid #7dd3fc; color: #ffffff; font-size: 8.2pt; font-weight: 700; padding: 4px 12px; border-radius: 14px; letter-spacing: 0.6px; white-space: nowrap; }
+    .student-grid { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr 0.8fr; border-bottom: 1px solid #cbd5e1; background: #ffffff; }
+    .student-cell { padding: 7px 10px; border-right: 1px solid #cbd5e1; min-height: 36px; }
+    .student-cell:last-child { border-right: none; text-align: center; }
+    .cell-label { font-size: 7pt; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cell-val { font-size: 9pt; margin-top: 4px; color: #0f172a; font-weight: 600; }
+    .exam-meta { background: #f8fafc; padding: 7px 14px; font-size: 8.4pt; color: #334155; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+    .part-bar { background: #133857; color: #ffffff; padding: 7px 14px; border-radius: 6px; margin-top: 18px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 10.6pt; }
+    .part-pts { background: #ffffff; color: #133857; font-size: 8.4pt; font-weight: 800; padding: 2px 10px; border-radius: 12px; }
+
+    .callout { border-radius: 6px; padding: 9px 13px; margin: 10px 0; font-size: 8.9pt; border: 1px solid #bae6fd; border-left: 4px solid #0284c7; background: #f0f9ff; color: #0c4a6e; }
+    .callout-title { font-weight: 700; margin-bottom: 3px; font-size: 9.3pt; }
+    .reg-box { border-radius: 6px; padding: 9px 13px; margin: 10px 0; font-size: 8.9pt; border: 1px solid #fecaca; border-left: 4px solid #dc2626; background: #fef2f2; color: #7f1d1d; }
+    .reg-box .callout-title { color: #991b1b; }
+
+    .q-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 10px; margin-bottom: 4px; }
+    .q-text { flex: 1; }
+    .q-pts { border: 1px solid #94a3b8; background: #f8fafc; color: #0f172a; font-size: 7.8pt; font-weight: 700; padding: 1px 7px; border-radius: 5px; white-space: nowrap; }
+    .answer-box { border: 1px solid #cbd5e1; border-radius: 5px; background: #ffffff; padding: 6px 10px; margin: 5px 0 10px 0; }
+    .write-line { border-bottom: 1px dotted #94a3b8; height: 20px; }
+
+    table { border-collapse: collapse; width: 100%; margin: 8px 0 10px 0; font-size: 8.6pt; }
+    th, td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
+    td.c, th.c { text-align: center; }
+    code { font-family: Consolas, 'Courier New', monospace; background: #f1f5f9; color: #0f172a; padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #133857; border-radius: 5px; padding: 6px 10px; margin: 8px 0; font-size: 8.8pt; text-align: center; line-height: 2; }
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; line-height: 1.3; }
+    .frac .nu { border-bottom: 1px solid #1e293b; padding: 0 4px; }
+    .frac .de { padding: 0 4px; }
+
+    .figure-box { margin: 10px 0; text-align: center; }
+    .figure-caption { font-size: 8pt; color: #475569; font-style: italic; margin-top: 4px; }
+
+    .frame-dump { background: #0f172a; color: #38bdf8; border: 2px solid #0284c7; border-radius: 6px; padding: 10px 14px; font-family: Consolas, monospace; font-size: 10pt; letter-spacing: 0.6px; margin: 8px 0; text-align: center; }
+    .frame-dump .hl { color: #fde047; font-weight: 700; }
+    .frame-dump .idx { display: block; color: #64748b; font-size: 7.6pt; margin-top: 4px; letter-spacing: 0.2px; }
+
+    p { margin: 0.4em 0; }
+    ul { margin: 0.35em 0; padding-left: 1.35em; }
+    li { margin-bottom: 0.25em; }
+  </style>
+</head>
+<body>
+
+  <div class="btn-bar no-print">
+    <span style="font-weight:700; color:#133857; font-size:9pt;">BTS CIEL 2 — Évaluation de RATTRAPAGE Sans Fil IoT / LoRaWAN (Sujet Élève — 1h30)</span>
+    <button class="btn" onclick="window.print()">Imprimer / Exporter PDF</button>
+  </div>
+
+  <!-- CARTOUCHE -->
+  <div class="exam-header">
+    <div class="exam-banner">
+      <div>
+        <h1>ÉVALUATION DE RATTRAPAGE — Communications Sans Fil IoT &amp; LoRaWAN</h1>
+        <div class="sub">BTS CIEL — Option B (Électronique et Réseaux) — 2<sup>e</sup> Année &bull; Choix de solutions, Débit, Duty Cycle, Énergie SF7 / SF12 &amp; Trame LoRaWAN</div>
+      </div>
+      <span class="pill-sujet">SUJET ÉLÈVE</span>
+    </div>
+    <div class="student-grid">
+      <div class="student-cell"><div class="cell-label">Nom</div></div>
+      <div class="student-cell"><div class="cell-label">Prénom</div></div>
+      <div class="student-cell"><div class="cell-label">Classe / Date</div><div class="cell-val">BTS CIEL 2 &nbsp;/&nbsp; ___/___/20___</div></div>
+      <div class="student-cell"><div class="cell-label">Note finale</div><div class="cell-val" style="font-size:11pt;">_____ / 20</div></div>
+    </div>
+    <div class="exam-meta">
+      <span><strong>Durée :</strong> 1 h 30</span>
+      <span><strong>Calculatrice :</strong> Autorisée (mode examen)</span>
+      <span><strong>Documents :</strong> Interdits (toutes les données techniques sont fournies)</span>
+      <span><strong>Rédaction :</strong> Formule littérale &rarr; Application numérique &rarr; Unité</span>
+    </div>
+  </div>
+
+  <!-- MISE EN SITUATION -->
+  <div class="callout">
+    <div class="callout-title">Mise en situation — Supervision d'une Station d'Épuration &amp; de ses Postes de Relevage</div>
+    <p>Une communauté de communes modernise la supervision de sa station d'épuration (STEP) et de ses <strong>postes de relevage</strong> (fosses équipées de pompes) répartis dans la campagne environnante. Votre mission comporte quatre parties <strong>indépendantes</strong> : <strong>rédiger les choix de solutions de communication</strong> à partir du cahier des charges, <strong>analyser le débit et le rapport cyclique (duty cycle)</strong> d'une trame LoRa en SF7 et en SF12, <strong>comparer la consommation énergétique</strong> des deux configurations à partir de relevés de courant, puis <strong>décoder une trame LoRaWAN</strong> capturée sur le serveur réseau.</p>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PARTIE 1 : CAHIER DES CHARGES & CHOIX DE SOLUTIONS                         -->
+  <!-- ========================================================================= -->
+  <div class="part-bar">
+    <span>PARTIE 1 — Cahier des Charges &amp; Choix des Solutions de Communication</span>
+    <span class="part-pts">4,5 points</span>
+  </div>
+
+  <p>Le bureau d'études doit retenir, pour chacun des 4 sous-systèmes, la technologie la plus pertinente parmi : <strong>Wi-Fi (IEEE 802.11)</strong>, <strong>BLE Beacon (Broadcast)</strong>, <strong>BLE GATT (Connecté)</strong> et <strong>LoRaWAN (868 MHz)</strong>.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%;" class="c">Réf.</th>
+        <th style="width:46%;">Besoin exprimé</th>
+        <th style="width:48%;">Contraintes du cahier des charges</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="c"><strong>A</strong></td>
+        <td><strong>Capteurs de niveau des postes de relevage</strong> (9 unités) : hauteur d'eau, température, état des pompes.</td>
+        <td>Distance jusqu'à <strong>3,5 km</strong> de la passerelle installée sur la STEP • aucun secteur ni couverture 4G fiable • <strong>8 octets utiles toutes les 10 min</strong> • autonomie exigée <strong>&ge; 5 ans</strong> sur pile Lithium.</td>
+      </tr>
+      <tr>
+        <td class="c"><strong>B</strong></td>
+        <td><strong>Balises de localisation des agents</strong> dans les locaux techniques (sécurité du travailleur isolé).</td>
+        <td>Diffusion périodique d'un identifiant de zone vers le smartphone de l'agent à <strong>&lt; 10 m</strong> • <strong>aucune connexion ni appairage</strong> • autonomie &gt; 2 ans sur pile bouton CR2477.</td>
+      </tr>
+      <tr>
+        <td class="c"><strong>C</strong></td>
+        <td><strong>Débitmètre électromagnétique</strong> en sortie de STEP : mise en service et étalonnage.</td>
+        <td>Le technicien se <strong>connecte</strong> avec une tablette à 3 m pour <strong>lire</strong> le débit en temps réel, <strong>écrire</strong> un coefficient d'étalonnage et recevoir des <strong>notifications</strong> de défaut • accès sécurisé obligatoire.</td>
+      </tr>
+      <tr>
+        <td class="c"><strong>D</strong></td>
+        <td><strong>Caméra de surveillance du bassin d'aération</strong>.</td>
+        <td>Flux vidéo Full HD continu à <strong>6 Mbit/s</strong> vers le serveur de supervision du bâtiment à 30 m • alimentation secteur 230 V disponible.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q1.1 —</strong> Pour chaque sous-système A à D, indiquer la <strong>technologie retenue</strong> et <strong>deux justifications techniques chiffrées</strong> extraites du cahier des charges.</div>
+    <span class="q-pts">2 pts</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%;" class="c">Réf.</th>
+        <th style="width:24%;">Technologie retenue</th>
+        <th style="width:68%;">2 justifications techniques chiffrées (portée, débit, mode de communication, énergie)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="c"><strong>A</strong></td><td style="height:34px;"></td><td></td></tr>
+      <tr><td class="c"><strong>B</strong></td><td style="height:34px;"></td><td></td></tr>
+      <tr><td class="c"><strong>C</strong></td><td style="height:34px;"></td><td></td></tr>
+      <tr><td class="c"><strong>D</strong></td><td style="height:34px;"></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q1.2 — Tableau comparatif :</strong> Compléter les ordres de grandeur caractéristiques des trois familles de technologies.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:25%;">Critère</th>
+        <th style="width:25%;" class="c">Wi-Fi (802.11n)</th>
+        <th style="width:25%;" class="c">BLE 5 (1M PHY)</th>
+        <th style="width:25%;" class="c">LoRaWAN (EU868)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Bande de fréquence</strong></td><td class="c">2,4 GHz / 5 GHz</td><td class="c">2,4 GHz</td><td class="c">868 MHz</td></tr>
+      <tr><td><strong>Portée typique</strong></td><td style="height:24px;"></td><td></td><td></td></tr>
+      <tr><td><strong>Débit radio maximal</strong></td><td style="height:24px;"></td><td></td><td></td></tr>
+      <tr><td><strong>Consommation / autonomie sur pile</strong></td><td style="height:24px;"></td><td></td><td></td></tr>
+      <tr><td><strong>Topologie</strong></td><td style="height:24px;"></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q1.3 — Bilan de liaison du poste le plus éloigné (3,5 km) :</strong> La passerelle mesure une puissance reçue <strong>RSSI = &minus;126 dBm</strong>. À l'aide du tableau des sensibilités du module radio (SX1276, BW = 125 kHz), calculer la <strong>marge de liaison</strong> <i>M</i> = RSSI &minus; <i>S</i><sub>RX</sub> en SF7 et en SF12, puis déterminer le <strong>plus petit facteur d'étalement</strong> garantissant la marge minimale exigée de <strong>10 dB</strong>.</div>
+    <span class="q-pts">1,5 pt</span>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Facteur d'étalement</th><th class="c">SF7</th><th class="c">SF8</th><th class="c">SF9</th><th class="c">SF10</th><th class="c">SF11</th><th class="c">SF12</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Sensibilité <i>S</i><sub>RX</sub></strong></td><td class="c">&minus;123 dBm</td><td class="c">&minus;126 dBm</td><td class="c">&minus;129 dBm</td><td class="c">&minus;132 dBm</td><td class="c">&minus;134,5 dBm</td><td class="c">&minus;137 dBm</td></tr>
+    </tbody>
+  </table>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PARTIE 2 : DEBIT, TIME ON AIR & DUTY CYCLE                                 -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="part-bar">
+    <span>PARTIE 2 — Analyse du Débit, du Temps d'Émission &amp; du Duty Cycle (SF7 vs SF12)</span>
+    <span class="part-pts">5 points</span>
+  </div>
+
+  <div class="callout">
+    <strong>Paramètres radio du capteur A :</strong> Bande passante <strong>BW = 125 kHz</strong> • Taux de codage <strong>CR = 4/5</strong> (CR<sub>code</sub> = 1) • Préambule <strong>n<sub>preamble</sub> = 8 symboles</strong> • En-tête explicite (<strong>IH = 0</strong>) • CRC actif (<strong>CRC = 1</strong>) • Optimisation bas débit <strong>DE = 1 pour SF11 et SF12</strong>, DE = 0 sinon • Trame LoRaWAN complète (PHYPayload, Figure 1) : <strong>PL = 21 octets</strong> (pour 8 octets de données capteur utiles) • Période d'émission nominale : <strong><i>T</i> = 10 min = 600 s</strong>.<br/>
+    <strong>Structure émise à chaque transmission :</strong> Le calcul du temps d'émission (<strong>ToA</strong>) porte sur l'ensemble de la trame physique ci-dessous, réémise intégralement à chaque envoi : <strong><i>T</i><sub>preamble</sub></strong> correspond aux <strong>12,25 symboles</strong> de synchronisation (8 <em>up-chirps</em> de préambule + 2 symboles de Sync Word + 2,25 <em>down-chirps</em> de délimiteur SFD) ; <strong><i>T</i><sub>payload</sub></strong> correspond à l'en-tête <code>PHDR</code>, au <code>PHYPayload</code> (21 octets) et au <code>CRC</code> 16 bits.
+  </div>
+
+  <!-- FIGURE 1 : STRUCTURE TRAME LORAWAN -->
+  <div class="figure-box">
+    <svg viewBox="0 0 950 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', sans-serif">
+      <rect x="0" y="0" width="950" height="210" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="475" y="20" font-size="11.2" font-weight="800" fill="#133857" text-anchor="middle">STRUCTURE D'UNE TRAME LoRa / LoRaWAN MONTANTE (COUCHE PHYSIQUE &rarr; MAC &rarr; APPLICATION)</text>
+
+      <!-- Ligne 1 : couche physique LoRa -->
+      <rect x="16" y="34" width="130" height="50" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="81" y="52" font-size="8.2" font-weight="bold" fill="#0c4a6e" text-anchor="middle">Préambule</text>
+      <text x="81" y="66" font-family="Consolas, monospace" font-size="7.5" fill="#0369a1" text-anchor="middle">8 symboles (chirps)</text>
+      <text x="81" y="78" font-size="7" fill="#475569" text-anchor="middle">Synchronisation</text>
+
+      <rect x="150" y="34" width="80" height="50" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="190" y="52" font-size="8.2" font-weight="bold" fill="#0c4a6e" text-anchor="middle">Sync Word</text>
+      <text x="190" y="66" font-family="Consolas, monospace" font-size="7.5" fill="#0369a1" text-anchor="middle">0x34</text>
+      <text x="190" y="78" font-size="7" fill="#475569" text-anchor="middle">Réseau public</text>
+
+      <rect x="234" y="34" width="130" height="50" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+      <text x="299" y="52" font-size="8.2" font-weight="bold" fill="#92400e" text-anchor="middle">PHDR + PHDR_CRC</text>
+      <text x="299" y="66" font-family="Consolas, monospace" font-size="7.5" fill="#b45309" text-anchor="middle">En-tête explicite</text>
+      <text x="299" y="78" font-size="7" fill="#78350f" text-anchor="middle">Longueur, CR, CRC on</text>
+
+      <rect x="368" y="34" width="466" height="50" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+      <text x="601" y="52" font-size="8.8" font-weight="bold" fill="#ffffff" text-anchor="middle">PHYPayload (trame MAC LoRaWAN) — PL = 21 octets</text>
+      <text x="601" y="67" font-family="Consolas, monospace" font-size="7.6" fill="#dcfce7" text-anchor="middle">octets o.00 à o.20 — décomposés ci-dessous &darr;</text>
+
+      <rect x="838" y="34" width="96" height="50" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+      <text x="886" y="52" font-size="8.2" font-weight="bold" fill="#991b1b" text-anchor="middle">CRC</text>
+      <text x="886" y="66" font-family="Consolas, monospace" font-size="7.5" fill="#b91c1c" text-anchor="middle">16 bits</text>
+      <text x="886" y="78" font-size="7" fill="#7f1d1d" text-anchor="middle">(uplink seulement)</text>
+
+      <line x1="368" y1="84" x2="16"  y2="116" stroke="#16a34a" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="834" y1="84" x2="934" y2="116" stroke="#16a34a" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- Ligne 2 : PHYPayload -->
+      <rect x="16" y="116" width="70" height="58" rx="4" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2"/>
+      <text x="51" y="133" font-size="8.2" font-weight="bold" fill="#6b21a8" text-anchor="middle">MHDR</text>
+      <text x="51" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#7e22ce" text-anchor="middle">1 o. (o.00)</text>
+      <text x="51" y="161" font-size="7" fill="#6b21a8" text-anchor="middle">MType|RFU|Major</text>
+
+      <rect x="89" y="116" width="160" height="58" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="169" y="133" font-size="8.2" font-weight="bold" fill="#0c4a6e" text-anchor="middle">DevAddr</text>
+      <text x="169" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#0369a1" text-anchor="middle">4 o. (o.01..04) — LE</text>
+      <text x="169" y="161" font-size="7" fill="#475569" text-anchor="middle">Adresse réseau du nœud</text>
+
+      <rect x="252" y="116" width="80" height="58" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="292" y="133" font-size="8.2" font-weight="bold" fill="#0c4a6e" text-anchor="middle">FCtrl</text>
+      <text x="292" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#0369a1" text-anchor="middle">1 o. (o.05)</text>
+      <text x="292" y="161" font-size="7" fill="#475569" text-anchor="middle">ADR, ACK, FOptsLen</text>
+
+      <rect x="335" y="116" width="110" height="58" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="390" y="133" font-size="8.2" font-weight="bold" fill="#0c4a6e" text-anchor="middle">FCnt</text>
+      <text x="390" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#0369a1" text-anchor="middle">2 o. (o.06..07) — LE</text>
+      <text x="390" y="161" font-size="7" fill="#475569" text-anchor="middle">Compteur de trames</text>
+
+      <rect x="448" y="116" width="70" height="58" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+      <text x="483" y="133" font-size="8.2" font-weight="bold" fill="#9a3412" text-anchor="middle">FPort</text>
+      <text x="483" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#c2410c" text-anchor="middle">1 o. (o.08)</text>
+      <text x="483" y="161" font-size="7" fill="#7c2d12" text-anchor="middle">Port applicatif</text>
+
+      <rect x="521" y="116" width="300" height="58" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="671" y="133" font-size="8.4" font-weight="bold" fill="#14532d" text-anchor="middle">FRMPayload (données applicatives)</text>
+      <text x="671" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#15803d" text-anchor="middle">8 o. (o.09..16) — Big Endian</text>
+      <text x="671" y="161" font-size="7" fill="#15803d" text-anchor="middle">Chiffré AES-128 (AppSKey) — affiché déchiffré</text>
+
+      <rect x="824" y="116" width="110" height="58" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+      <text x="879" y="133" font-size="8.2" font-weight="bold" fill="#991b1b" text-anchor="middle">MIC</text>
+      <text x="879" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#b91c1c" text-anchor="middle">4 o. (o.17..20)</text>
+      <text x="879" y="161" font-size="7" fill="#7f1d1d" text-anchor="middle">AES-CMAC (NwkSKey)</text>
+
+      <text x="232" y="194" font-size="7.8" fill="#475569" text-anchor="middle">&larr;——————— FHDR (7 octets) ———————&rarr;</text>
+      <text x="640" y="194" font-size="7.8" fill="#475569" text-anchor="middle">PHYPayload = MHDR (1) + FHDR (7) + FPort (1) + FRMPayload (8) + MIC (4) = 21 octets</text>
+    </svg>
+    <div class="figure-caption">Figure 1 — Structure complète d'une trame LoRa / LoRaWAN montante (EU868) sur laquelle est calculé le temps d'émission (ToA).</div>
+  </div>
+
+  <div class="formula-box">
+    <strong>Formulaire LoRa (Semtech AN1200.13) :</strong><br/>
+    Durée d'un symbole : &nbsp; <i>T</i><sub>s</sub> = <span class="frac"><span class="nu">2<sup>SF</sup></span><span class="de">BW</span></span>
+    &emsp;|&emsp;
+    Débit binaire utile : &nbsp; <i>R</i><sub>b</sub> = SF &times; <span class="frac"><span class="nu">BW</span><span class="de">2<sup>SF</sup></span></span> &times; CR
+    &emsp;|&emsp;
+    <i>T</i><sub>preamble</sub> = (n<sub>preamble</sub> + 4,25) &times; <i>T</i><sub>s</sub><br/>
+    n<sub>payload</sub> = 8 + max( &lceil; <span class="frac"><span class="nu">8&middot;PL &minus; 4&middot;SF + 28 + 16&middot;CRC &minus; 20&middot;IH</span><span class="de">4 &middot; (SF &minus; 2&middot;DE)</span></span> &rceil; &times; (CR<sub>code</sub> + 4) ; 0 )
+    &emsp;|&emsp;
+    <i>T</i><sub>payload</sub> = n<sub>payload</sub> &times; <i>T</i><sub>s</sub>
+    &emsp;|&emsp;
+    <strong>ToA</strong> = <i>T</i><sub>preamble</sub> + <i>T</i><sub>payload</sub><br/>
+    <span style="font-size:8pt; color:#475569;">&lceil; x &rceil; : arrondi à l'entier <strong>supérieur</strong> (ex. &lceil; 3,2 &rceil; = 4)</span>
+  </div>
+
+  <div class="reg-box">
+    <div class="callout-title">Rappel réglementaire — Rapport cyclique (Duty Cycle) en bande 868 MHz</div>
+    La norme <strong>ETSI EN 300 220</strong> (reprise par l'ARCEP) impose dans la sous-bande <strong>868,0 – 868,6 MHz</strong> (canaux LoRaWAN 868,1 / 868,3 / 868,5 MHz) un <strong>rapport cyclique maximal de 1 %</strong> : un équipement ne peut émettre que <strong>1 % du temps</strong>, soit au plus <strong>36 s d'émission par heure</strong> glissante.
+    &emsp; <strong>DC (%) = <span class="frac"><span class="nu">ToA</span><span class="de"><i>T</i><sub>période</sub></span></span> &times; 100 &nbsp;&le;&nbsp; 1 %</strong>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q2.1 —</strong> Calculer la durée d'un symbole <i>T</i><sub>s</sub> (en ms) en <strong>SF7</strong> et en <strong>SF12</strong>. Par quel facteur cette durée est-elle multipliée quand on passe de SF7 à SF12 ? Justifier par une puissance de 2.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q2.2 — Débit :</strong> Calculer le débit binaire utile <i>R</i><sub>b</sub> (en bit/s) en SF7 et en SF12, puis le rapport <i>R</i><sub>b,SF7</sub> / <i>R</i><sub>b,SF12</sub>. Expliquer en une phrase pourquoi un SF élevé améliore la portée au détriment du débit.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q2.3 — Temps d'émission (Time on Air) de la trame de 21 octets :</strong> À l'aide des valeurs intermédiaires déjà fournies dans le tableau ci-dessous, calculer les <strong>deux dernières lignes</strong> (<i>T</i><sub>payload</sub> et <strong>ToA</strong>) en SF7 et en SF12.</div>
+    <span class="q-pts">1,5 pt</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:44%;">Grandeur</th>
+        <th style="width:28%;" class="c">SF7 (DE = 0)</th>
+        <th style="width:28%;" class="c">SF12 (DE = 1)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><i>T</i><sub>s</sub> (ms)</td><td class="c">1,024 ms</td><td class="c">32,768 ms</td></tr>
+      <tr><td><i>T</i><sub>preamble</sub> = 12,25 &times; <i>T</i><sub>s</sub> (ms)</td><td class="c">12,544 ms</td><td class="c">401,408 ms</td></tr>
+      <tr><td>Numérateur : 8&middot;PL &minus; 4&middot;SF + 28 + 16 &minus; 0</td><td class="c">184</td><td class="c">164</td></tr>
+      <tr><td>Dénominateur : 4 &middot; (SF &minus; 2&middot;DE)</td><td class="c">28</td><td class="c">40</td></tr>
+      <tr><td>Quotient arrondi à l'entier supérieur &lceil; &hellip; &rceil;</td><td class="c">7</td><td class="c">5</td></tr>
+      <tr><td>n<sub>payload</sub> = 8 + &lceil; &hellip; &rceil; &times; 5</td><td class="c">43</td><td class="c">33</td></tr>
+      <tr><td><i>T</i><sub>payload</sub> = n<sub>payload</sub> &times; <i>T</i><sub>s</sub> (ms)</td><td style="height:26px;"></td><td></td></tr>
+      <tr><td><strong>ToA = <i>T</i><sub>preamble</sub> + <i>T</i><sub>payload</sub> (ms)</strong></td><td style="height:26px;"></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q2.4 — Duty cycle en fonctionnement nominal (<i>T</i> = 600 s) :</strong> Calculer le rapport cyclique DC (en %) en SF7 et en SF12. Comparer à la limite réglementaire de <strong>1 %</strong> et conclure.</div>
+    <span class="q-pts">0,75 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q2.5 — Mode alarme :</strong> En cas de niveau haut, l'exploitant souhaite un envoi <strong>toutes les 2 min (120 s)</strong>. Calculer le nouveau DC en SF7 et en SF12 : la règle des 1 % est-elle respectée ? Calculer ensuite, pour chaque SF, la <strong>période minimale</strong> <i>T</i><sub>min</sub> = ToA / 0,01 et le <strong>nombre maximal de trames par heure</strong>.</div>
+    <span class="q-pts">0,75 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PARTIE 3 : ANALYSE ENERGETIQUE COMPARATIVE SF7 / SF12                      -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="part-bar">
+    <span>PARTIE 3 — Analyse Énergétique Comparative du Capteur A : SF7 vs SF12</span>
+    <span class="part-pts">5,5 points</span>
+  </div>
+
+  <div class="callout">
+    <strong>Données énergétiques :</strong> Pile Lithium LiSOCl<sub>2</sub> format A (<strong>3,6 V</strong>) de capacité nominale <strong><i>C</i><sub>nom</sub> = 2 600 mAh</strong>, coefficient de sécurité/autodécharge <strong>&eta; = 0,80</strong> • Puissance d'émission identique <strong>+14 dBm</strong> dans les deux cas • Période <strong><i>T</i><sub>cycle</sub> = 600 s</strong> • Courant de veille (Deep Sleep, datasheet) : <strong><i>I</i><sub>veille</sub> = 5 &micro;A = 0,005 mA</strong> • Le délai RX1_DELAY de 1 s entre la fin de l'émission et l'ouverture de la fenêtre RX1 est passé en veille.<br/>
+    Les relevés ci-dessous ont été réalisés avec un <strong>analyseur de puissance (Power Profiler) affichant directement le courant en mA</strong>.
+  </div>
+
+  <!-- FIGURE 1 : RELEVES DE COURANT SF7 / SF12 — COURBES BLEUES SUR FOND BLANC -->
+  <div class="figure-box">
+    <svg viewBox="0 0 940 520" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', sans-serif">
+      <rect x="0" y="0" width="940" height="520" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="470" y="21" font-size="11.5" font-weight="800" fill="#133857" text-anchor="middle">RELEVÉS DE COURANT I(t) EN mA — CAPTEUR LoRaWAN SUR 1 CYCLE DE 600 s (échelle de temps non linéaire)</text>
+
+      <!-- ===================== PANNEAU A : SF7 ===================== -->
+      <g transform="translate(26,32)">
+        <rect x="0" y="0" width="888" height="232" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="870" y="18" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="end">Relevé A — SF7 / BW 125 kHz / +14 dBm</text>
+        <!-- Grille -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="70" y1="30"  x2="870" y2="30"/>
+          <line x1="70" y1="62"  x2="870" y2="62"/>
+          <line x1="70" y1="94"  x2="870" y2="94"/>
+          <line x1="70" y1="126" x2="870" y2="126"/>
+          <line x1="70" y1="158" x2="870" y2="158"/>
+        </g>
+        <!-- Axes -->
+        <line x1="70" y1="195" x2="70" y2="22" stroke="#334155" stroke-width="1.4"/>
+        <polygon points="66,24 70,14 74,24" fill="#334155"/>
+        <text x="64" y="14" font-size="8.6" font-weight="bold" fill="#1d4ed8" text-anchor="end">I (mA)</text>
+        <line x1="70" y1="190" x2="872" y2="190" stroke="#334155" stroke-width="1.4"/>
+        <polygon points="872,186 881,190 872,194" fill="#334155"/>
+        <text x="878" y="204" font-size="8" fill="#334155" text-anchor="end">t</text>
+        <g font-family="Consolas, monospace" font-size="8.2" fill="#334155" text-anchor="end">
+          <text x="64" y="193">0</text>
+          <text x="64" y="161">10</text>
+          <text x="64" y="129">20</text>
+          <text x="64" y="97">30</text>
+          <text x="64" y="65">40</text>
+          <text x="64" y="33">50</text>
+        </g>
+        <!-- Surface sous la courbe -->
+        <polygon points="150,190 150,164.4 200,164.4 200,49.2 250,49.2 250,190" fill="#dbeafe" opacity="0.8"/>
+        <polygon points="380,190 380,151.6 400,151.6 400,190" fill="#dbeafe" opacity="0.8"/>
+        <!-- Courbe bleue -->
+        <polyline points="72,189 150,189 150,164.4 200,164.4 200,49.2 250,49.2 250,189 380,189 380,151.6 400,151.6 400,189 868,189"
+                  fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Coupures d'échelle -->
+        <g stroke="#334155" stroke-width="1.4">
+          <line x1="310" y1="182" x2="316" y2="196"/><line x1="318" y1="182" x2="324" y2="196"/>
+          <line x1="630" y1="182" x2="636" y2="196"/><line x1="638" y1="182" x2="644" y2="196"/>
+        </g>
+        <!-- Étiquettes de niveaux -->
+        <text x="175" y="158" font-size="8.6" font-weight="bold" fill="#1e3a8a" text-anchor="middle">8 mA</text>
+        <text x="225" y="43" font-size="9" font-weight="bold" fill="#1e3a8a" text-anchor="middle">44 mA</text>
+        <text x="390" y="145" font-size="8.6" font-weight="bold" fill="#1e3a8a" text-anchor="middle">12 mA</text>
+        <text x="300" y="80" font-size="8.2" fill="#1d4ed8">&larr; Émission TX</text>
+        <text x="408" y="140" font-size="8.2" fill="#1d4ed8">&larr; Fenêtre RX1</text>
+        <text x="120" y="152" font-size="8.2" fill="#1d4ed8" text-anchor="end">Réveil + mesure &rarr;</text>
+        <text x="640" y="176" font-size="8.2" fill="#1d4ed8" text-anchor="middle">Deep Sleep : I_veille = 5 &micro;A (non visible à cette échelle)</text>
+        <!-- Cotations temporelles -->
+        <g font-size="8.2" fill="#0f172a" text-anchor="middle" font-family="Consolas, monospace">
+          <line x1="150" y1="210" x2="200" y2="210" stroke="#1e3a8a"/><line x1="150" y1="205" x2="150" y2="215" stroke="#1e3a8a"/><line x1="200" y1="205" x2="200" y2="215" stroke="#1e3a8a"/>
+          <text x="175" y="225">30 ms</text>
+          <line x1="200" y1="210" x2="250" y2="210" stroke="#1e3a8a"/><line x1="250" y1="205" x2="250" y2="215" stroke="#1e3a8a"/>
+          <text x="225" y="225" font-weight="bold">57 ms</text>
+          <line x1="250" y1="210" x2="380" y2="210" stroke="#1e3a8a" stroke-dasharray="3,2"/><line x1="380" y1="205" x2="380" y2="215" stroke="#1e3a8a"/>
+          <text x="315" y="225">1 s (veille)</text>
+          <line x1="380" y1="210" x2="400" y2="210" stroke="#1e3a8a"/><line x1="400" y1="205" x2="400" y2="215" stroke="#1e3a8a"/>
+          <text x="392" y="225">12 ms</text>
+          <line x1="400" y1="210" x2="868" y2="210" stroke="#1e3a8a" stroke-dasharray="3,2"/>
+          <text x="640" y="225">t_veille = 600 s &minus; t_actif</text>
+        </g>
+      </g>
+
+      <!-- ===================== PANNEAU B : SF12 ===================== -->
+      <g transform="translate(26,276)">
+        <rect x="0" y="0" width="888" height="232" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="870" y="18" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="end">Relevé B — SF12 / BW 125 kHz / +14 dBm</text>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="70" y1="30"  x2="870" y2="30"/>
+          <line x1="70" y1="62"  x2="870" y2="62"/>
+          <line x1="70" y1="94"  x2="870" y2="94"/>
+          <line x1="70" y1="126" x2="870" y2="126"/>
+          <line x1="70" y1="158" x2="870" y2="158"/>
+        </g>
+        <line x1="70" y1="195" x2="70" y2="22" stroke="#334155" stroke-width="1.4"/>
+        <polygon points="66,24 70,14 74,24" fill="#334155"/>
+        <text x="64" y="14" font-size="8.6" font-weight="bold" fill="#1d4ed8" text-anchor="end">I (mA)</text>
+        <line x1="70" y1="190" x2="872" y2="190" stroke="#334155" stroke-width="1.4"/>
+        <polygon points="872,186 881,190 872,194" fill="#334155"/>
+        <text x="878" y="204" font-size="8" fill="#334155" text-anchor="end">t</text>
+        <g font-family="Consolas, monospace" font-size="8.2" fill="#334155" text-anchor="end">
+          <text x="64" y="193">0</text>
+          <text x="64" y="161">10</text>
+          <text x="64" y="129">20</text>
+          <text x="64" y="97">30</text>
+          <text x="64" y="65">40</text>
+          <text x="64" y="33">50</text>
+        </g>
+        <polygon points="150,190 150,164.4 200,164.4 200,49.2 560,49.2 560,190" fill="#dbeafe" opacity="0.8"/>
+        <polygon points="660,190 660,151.6 740,151.6 740,190" fill="#dbeafe" opacity="0.8"/>
+        <polyline points="72,189 150,189 150,164.4 200,164.4 200,49.2 560,49.2 560,189 660,189 660,151.6 740,151.6 740,189 868,189"
+                  fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+        <g stroke="#334155" stroke-width="1.4">
+          <line x1="604" y1="182" x2="610" y2="196"/><line x1="612" y1="182" x2="618" y2="196"/>
+          <line x1="798" y1="182" x2="804" y2="196"/><line x1="806" y1="182" x2="812" y2="196"/>
+        </g>
+        <text x="175" y="158" font-size="8.6" font-weight="bold" fill="#1e3a8a" text-anchor="middle">8 mA</text>
+        <text x="380" y="43" font-size="9" font-weight="bold" fill="#1e3a8a" text-anchor="middle">44 mA</text>
+        <text x="700" y="145" font-size="8.6" font-weight="bold" fill="#1e3a8a" text-anchor="middle">12 mA</text>
+        <text x="380" y="90" font-size="8.4" fill="#1d4ed8" text-anchor="middle">Émission TX (même courant, durée beaucoup plus longue)</text>
+        <text x="700" y="120" font-size="8.2" fill="#1d4ed8" text-anchor="middle">Fenêtre RX1</text>
+        <text x="120" y="152" font-size="8.2" fill="#1d4ed8" text-anchor="end">Réveil + mesure &rarr;</text>
+        <g font-size="8.2" fill="#0f172a" text-anchor="middle" font-family="Consolas, monospace">
+          <line x1="150" y1="210" x2="200" y2="210" stroke="#1e3a8a"/><line x1="150" y1="205" x2="150" y2="215" stroke="#1e3a8a"/><line x1="200" y1="205" x2="200" y2="215" stroke="#1e3a8a"/>
+          <text x="175" y="225">30 ms</text>
+          <line x1="200" y1="210" x2="560" y2="210" stroke="#1e3a8a"/><line x1="560" y1="205" x2="560" y2="215" stroke="#1e3a8a"/>
+          <text x="380" y="225" font-weight="bold">1 483 ms</text>
+          <line x1="560" y1="210" x2="660" y2="210" stroke="#1e3a8a" stroke-dasharray="3,2"/><line x1="660" y1="205" x2="660" y2="215" stroke="#1e3a8a"/>
+          <text x="610" y="225">1 s (veille)</text>
+          <line x1="660" y1="210" x2="740" y2="210" stroke="#1e3a8a"/><line x1="740" y1="205" x2="740" y2="215" stroke="#1e3a8a"/>
+          <text x="700" y="225">330 ms</text>
+          <line x1="740" y1="210" x2="868" y2="210" stroke="#1e3a8a" stroke-dasharray="3,2"/>
+          <text x="805" y="225">t_veille</text>
+        </g>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 2 — Profils de courant du capteur A relevés au Power Profiler (courant affiché directement en mA) : en haut SF7, en bas SF12.</div>
+  </div>
+
+  <div class="formula-box">
+    <strong>Rappels :</strong> &emsp;
+    Quantité d'électricité (capacité consommée) <i>Q</i><sub>k</sub> = <i>I</i><sub>k</sub> &times; <i>t</i><sub>k</sub> (mA&middot;s) &emsp;|&emsp;
+    <i>I</i><sub>moyen</sub> = <span class="frac"><span class="nu">&Sigma; (<i>I</i><sub>k</sub> &times; <i>t</i><sub>k</sub>)</span><span class="de"><i>T</i><sub>cycle</sub></span></span> &emsp;|&emsp;
+    <i>T</i><sub>autonomie (h)</sub> = <span class="frac"><span class="nu"><i>C</i><sub>nom</sub> &times; &eta;</span><span class="de"><i>I</i><sub>moyen</sub></span></span> &emsp;|&emsp;
+    <i>E</i> = <i>U</i> &times; <i>I</i> &times; <i>t</i> &emsp;|&emsp; 1 an = 8 760 h
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q3.1 —</strong> Relever sur la Figure 2 le courant d'émission <i>I</i><sub>TX</sub> en SF7 et en SF12. Expliquer pourquoi ce courant est <strong>identique</strong> dans les deux cas alors que l'énergie consommée sera très différente.</div>
+    <span class="q-pts">0,75 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q3.2 — Bilan en quantité d'électricité (capacité consommée) sur un cycle de 600 s :</strong> Compléter le tableau (quantités d'électricité / capacités consommées <i>Q</i> en <strong>mA&middot;s</strong>, 3 chiffres significatifs minimum) puis calculer le courant moyen <i>I</i><sub>moyen</sub> en &micro;A pour chaque SF.</div>
+    <span class="q-pts">2 pts</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Phase</th>
+        <th style="width:10%;" class="c">I (mA)</th>
+        <th style="width:14%;" class="c">t SF7</th>
+        <th style="width:20%;" class="c">Quantité d'électricité (capacité consommée) Q SF7 (mA&middot;s)</th>
+        <th style="width:14%;" class="c">t SF12</th>
+        <th style="width:20%;" class="c">Quantité d'électricité (capacité consommée) Q SF12 (mA&middot;s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Réveil + mesure</td><td class="c">8</td><td class="c">0,030 s</td><td></td><td class="c">0,030 s</td><td></td></tr>
+      <tr><td>Émission TX</td><td class="c">44</td><td class="c">0,057 s</td><td></td><td class="c">1,483 s</td><td></td></tr>
+      <tr><td>Fenêtre RX1</td><td class="c">12</td><td class="c">0,012 s</td><td></td><td class="c">0,330 s</td><td></td></tr>
+      <tr><td>Veille (Deep Sleep)</td><td class="c">0,005</td><td style="height:24px;"></td><td></td><td></td><td></td></tr>
+      <tr><td><strong>Total Q<sub>cycle</sub> (capacité consommée / cycle)</strong></td><td class="c">—</td><td class="c">600 s</td><td style="height:24px;"></td><td class="c">600 s</td><td></td></tr>
+      <tr><td><strong><i>I</i><sub>moyen</sub> (&micro;A)</strong></td><td class="c">—</td><td class="c">—</td><td style="height:24px;"></td><td class="c">—</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q3.3 — Autonomie :</strong> Calculer l'autonomie prévisionnelle (en heures puis en années) en SF7 et en SF12. Conclure vis-à-vis de l'exigence <strong>&ge; 5 ans</strong> en tenant compte du résultat de la question Q1.3.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q3.4 — Énergie par message :</strong> Calculer l'énergie consommée par la seule phase d'émission (<i>U</i> = 3,6 V) en SF7 et en SF12, en mJ. Calculer le rapport <i>E</i><sub>TX,SF12</sub> / <i>E</i><sub>TX,SF7</sub> et le comparer au rapport des débits trouvé en Q2.2.</div>
+    <span class="q-pts">0,75 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q3.5 — Solutions :</strong> En SF12, on cherche la période d'émission minimale <i>T</i> garantissant 5 ans d'autonomie. Montrer que le courant moyen maximal admissible vaut <i>I</i><sub>max</sub> &asymp; 47,5 &micro;A, puis déterminer <i>T</i> (quantité d'électricité / capacité consommée active SF12 : <i>Q</i><sub>actif</sub> &asymp; 69,5 mA&middot;s pour <i>t</i><sub>actif</sub> = 1,843 s). Proposer <strong>deux autres solutions techniques</strong> pour satisfaire le cahier des charges.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PARTIE 4 : DECODAGE DE TRAME LORAWAN                                       -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="part-bar">
+    <span>PARTIE 4 — Décodage d'une Trame LoRaWAN Montante (Uplink) du Capteur A</span>
+    <span class="part-pts">5 points</span>
+  </div>
+
+  <p>Le serveur d'application affiche la trame <strong>PHYPayload de 21 octets</strong> reçue du poste de relevage n°7 (rappel de la Figure 1 ci-dessous). La charge utile <code>FRMPayload</code>, normalement <strong>chiffrée en AES-128</strong> avec la clé <code>AppSKey</code>, est présentée ici <strong>déjà déchiffrée</strong>. Les champs de l'en-tête LoRaWAN (<code>DevAddr</code>, <code>FCnt</code>) sont transmis en <strong>Little Endian</strong> ; les mesures applicatives du <code>FRMPayload</code> sont codées en <strong>Big Endian</strong> (documentation constructeur).</p>
+
+  <!-- FIGURE 2 : STRUCTURE TRAME LORAWAN -->
+  <div class="figure-box">
+    <svg viewBox="0 0 950 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', sans-serif">
+      <rect x="0" y="0" width="950" height="210" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="475" y="20" font-size="11.2" font-weight="800" fill="#133857" text-anchor="middle">STRUCTURE D'UNE TRAME LoRa / LoRaWAN MONTANTE (COUCHE PHYSIQUE &rarr; MAC &rarr; APPLICATION)</text>
+
+      <!-- Ligne 1 : couche physique LoRa -->
+      <rect x="16" y="34" width="130" height="50" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="81" y="52" font-size="8.2" font-weight="bold" fill="#0c4a6e" text-anchor="middle">Préambule</text>
+      <text x="81" y="66" font-family="Consolas, monospace" font-size="7.5" fill="#0369a1" text-anchor="middle">8 symboles (chirps)</text>
+      <text x="81" y="78" font-size="7" fill="#475569" text-anchor="middle">Synchronisation</text>
+
+      <rect x="150" y="34" width="80" height="50" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="190" y="52" font-size="8.2" font-weight="bold" fill="#0c4a6e" text-anchor="middle">Sync Word</text>
+      <text x="190" y="66" font-family="Consolas, monospace" font-size="7.5" fill="#0369a1" text-anchor="middle">0x34</text>
+      <text x="190" y="78" font-size="7" fill="#475569" text-anchor="middle">Réseau public</text>
+
+      <rect x="234" y="34" width="130" height="50" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+      <text x="299" y="52" font-size="8.2" font-weight="bold" fill="#92400e" text-anchor="middle">PHDR + PHDR_CRC</text>
+      <text x="299" y="66" font-family="Consolas, monospace" font-size="7.5" fill="#b45309" text-anchor="middle">En-tête explicite</text>
+      <text x="299" y="78" font-size="7" fill="#78350f" text-anchor="middle">Longueur, CR, CRC on</text>
+
+      <rect x="368" y="34" width="466" height="50" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+      <text x="601" y="52" font-size="8.8" font-weight="bold" fill="#ffffff" text-anchor="middle">PHYPayload (trame MAC LoRaWAN) — PL = 21 octets</text>
+      <text x="601" y="67" font-family="Consolas, monospace" font-size="7.6" fill="#dcfce7" text-anchor="middle">octets o.00 à o.20 — décomposés ci-dessous &darr;</text>
+
+      <rect x="838" y="34" width="96" height="50" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+      <text x="886" y="52" font-size="8.2" font-weight="bold" fill="#991b1b" text-anchor="middle">CRC</text>
+      <text x="886" y="66" font-family="Consolas, monospace" font-size="7.5" fill="#b91c1c" text-anchor="middle">16 bits</text>
+      <text x="886" y="78" font-size="7" fill="#7f1d1d" text-anchor="middle">(uplink seulement)</text>
+
+      <line x1="368" y1="84" x2="16"  y2="116" stroke="#16a34a" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="834" y1="84" x2="934" y2="116" stroke="#16a34a" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- Ligne 2 : PHYPayload -->
+      <rect x="16" y="116" width="70" height="58" rx="4" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2"/>
+      <text x="51" y="133" font-size="8.2" font-weight="bold" fill="#6b21a8" text-anchor="middle">MHDR</text>
+      <text x="51" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#7e22ce" text-anchor="middle">1 o. (o.00)</text>
+      <text x="51" y="161" font-size="7" fill="#6b21a8" text-anchor="middle">MType|RFU|Major</text>
+
+      <rect x="89" y="116" width="160" height="58" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="169" y="133" font-size="8.2" font-weight="bold" fill="#0c4a6e" text-anchor="middle">DevAddr</text>
+      <text x="169" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#0369a1" text-anchor="middle">4 o. (o.01..04) — LE</text>
+      <text x="169" y="161" font-size="7" fill="#475569" text-anchor="middle">Adresse réseau du nœud</text>
+
+      <rect x="252" y="116" width="80" height="58" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="292" y="133" font-size="8.2" font-weight="bold" fill="#0c4a6e" text-anchor="middle">FCtrl</text>
+      <text x="292" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#0369a1" text-anchor="middle">1 o. (o.05)</text>
+      <text x="292" y="161" font-size="7" fill="#475569" text-anchor="middle">ADR, ACK, FOptsLen</text>
+
+      <rect x="335" y="116" width="110" height="58" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="390" y="133" font-size="8.2" font-weight="bold" fill="#0c4a6e" text-anchor="middle">FCnt</text>
+      <text x="390" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#0369a1" text-anchor="middle">2 o. (o.06..07) — LE</text>
+      <text x="390" y="161" font-size="7" fill="#475569" text-anchor="middle">Compteur de trames</text>
+
+      <rect x="448" y="116" width="70" height="58" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+      <text x="483" y="133" font-size="8.2" font-weight="bold" fill="#9a3412" text-anchor="middle">FPort</text>
+      <text x="483" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#c2410c" text-anchor="middle">1 o. (o.08)</text>
+      <text x="483" y="161" font-size="7" fill="#7c2d12" text-anchor="middle">Port applicatif</text>
+
+      <rect x="521" y="116" width="300" height="58" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="671" y="133" font-size="8.4" font-weight="bold" fill="#14532d" text-anchor="middle">FRMPayload (données applicatives)</text>
+      <text x="671" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#15803d" text-anchor="middle">8 o. (o.09..16) — Big Endian</text>
+      <text x="671" y="161" font-size="7" fill="#15803d" text-anchor="middle">Chiffré AES-128 (AppSKey) — affiché déchiffré</text>
+
+      <rect x="824" y="116" width="110" height="58" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+      <text x="879" y="133" font-size="8.2" font-weight="bold" fill="#991b1b" text-anchor="middle">MIC</text>
+      <text x="879" y="147" font-family="Consolas, monospace" font-size="7.4" fill="#b91c1c" text-anchor="middle">4 o. (o.17..20)</text>
+      <text x="879" y="161" font-size="7" fill="#7f1d1d" text-anchor="middle">AES-CMAC (NwkSKey)</text>
+
+      <text x="232" y="194" font-size="7.8" fill="#475569" text-anchor="middle">&larr;——————— FHDR (7 octets) ———————&rarr;</text>
+      <text x="640" y="194" font-size="7.8" fill="#475569" text-anchor="middle">PHYPayload = MHDR (1) + FHDR (7) + FPort (1) + FRMPayload (8) + MIC (4) = 21 octets</text>
+    </svg>
+    <div class="figure-caption">Rappel de la Figure 1 — Encapsulation d'une trame LoRaWAN de classe A montante (EU868).</div>
+  </div>
+
+  <p><strong>Trame PHYPayload capturée (octets <code>o.00</code> à <code>o.20</code>, hexadécimal) :</strong></p>
+  <div class="frame-dump">
+    <span class="hl">40</span> &nbsp; 1A 3F 0B 26 &nbsp; <span class="hl">80</span> &nbsp; 2A 00 &nbsp; 02 &nbsp; <span class="hl">0A 5F &nbsp;FF EC &nbsp;0D F2 &nbsp;05 &nbsp;0C</span> &nbsp; 7B 3E 91 C4
+    <span class="idx">o.00 &nbsp;|&nbsp; o.01 – o.04 &nbsp;|&nbsp; o.05 &nbsp;|&nbsp; o.06 – o.07 &nbsp;|&nbsp; o.08 &nbsp;|&nbsp; o.09 ———————— o.16 &nbsp;|&nbsp; o.17 – o.20</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th colspan="2">Documentation LoRaWAN — Champ MType (bits 7..5 du MHDR)</th><th colspan="2">Champ FCtrl (uplink)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>000</code> Join Request</td><td><code>011</code> Unconfirmed Data Down</td><td>bit 7</td><td>ADR (Adaptive Data Rate activé)</td></tr>
+      <tr><td><code>001</code> Join Accept</td><td><code>100</code> Confirmed Data Up</td><td>bit 6</td><td>ADRACKReq</td></tr>
+      <tr><td><code>010</code> Unconfirmed Data Up</td><td><code>101</code> Confirmed Data Down</td><td>bit 5</td><td>ACK (acquittement d'une trame descendante)</td></tr>
+      <tr><td colspan="2">Bits 4..2 : RFU (000) • Bits 1..0 : Major (00 = LoRaWAN R1)</td><td>bits 3..0</td><td>FOptsLen (longueur des options MAC, en octets)</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr><th colspan="4">Documentation constructeur — Format du FRMPayload (FPort = 2), Big Endian</th></tr>
+      <tr><th style="width:14%;">Octets</th><th style="width:30%;">Grandeur</th><th style="width:26%;">Type</th><th style="width:30%;">Résolution / codage</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>o.09 – o.10</td><td>Hauteur d'eau dans la fosse</td><td>uint16</td><td>1 mm</td></tr>
+      <tr><td>o.11 – o.12</td><td>Température extérieure</td><td>int16 (complément à 2)</td><td>0,1 °C</td></tr>
+      <tr><td>o.13 – o.14</td><td>Tension pile</td><td>uint16</td><td>1 mV</td></tr>
+      <tr><td>o.15</td><td>Octet d'état</td><td>bitfield</td><td>b0 : pompe P1 en marche • b1 : pompe P2 en marche • b2 : alarme niveau haut • b3 : défaut capteur</td></tr>
+      <tr><td>o.16</td><td>Démarrages pompes (dernière heure)</td><td>uint8</td><td>1 démarrage</td></tr>
+    </tbody>
+  </table>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q4.1 — En-tête MAC (o.00) :</strong> Convertir l'octet MHDR en binaire et identifier le <strong>type de message</strong> (MType). En déduire si le capteur attend un acquittement du réseau et l'intérêt de ce choix pour la consommation et le duty cycle.</div>
+    <span class="q-pts">1,25 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q4.2 — FHDR (o.01..07) :</strong> Reconstituer le <strong>DevAddr</strong> 32 bits (Little Endian), décoder l'octet <strong>FCtrl</strong> (état du bit ADR et valeur de FOptsLen) et donner la valeur décimale du compteur <strong>FCnt</strong>. Quel type d'attaque le compteur FCnt permet-il de contrer ?</div>
+    <span class="q-pts">2 pts</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q4.3 — Données applicatives (o.09..16) :</strong> Compléter le tableau de décodage du FRMPayload.</div>
+    <span class="q-pts">1,75 pt</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%;">Grandeur</th>
+        <th style="width:16%;">Octets bruts</th>
+        <th style="width:22%;">Valeur entière (décimal)</th>
+        <th style="width:36%;">Valeur physique &amp; interprétation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Hauteur d'eau</strong></td><td style="height:26px;"></td><td></td><td></td></tr>
+      <tr><td><strong>Température</strong></td><td style="height:26px;"></td><td></td><td></td></tr>
+      <tr><td><strong>Tension pile</strong></td><td style="height:26px;"></td><td></td><td></td></tr>
+      <tr><td><strong>Octet d'état</strong></td><td style="height:26px;"></td><td>(binaire) </td><td></td></tr>
+      <tr><td><strong>Démarrages pompes</strong></td><td style="height:26px;"></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  
+</body>
+</html>
