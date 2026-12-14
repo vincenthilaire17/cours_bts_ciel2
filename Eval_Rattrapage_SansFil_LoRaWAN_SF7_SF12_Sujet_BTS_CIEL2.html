@@ -61,6 +61,14 @@
     th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
     td.c, th.c { text-align: center; }
     code { font-family: Consolas, 'Courier New', monospace; background: #f1f5f9; color: #0f172a; padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+    pre { background: #0f172a; color: #e2e8f0; border-radius: 6px; padding: 10px 13px; font-family: Consolas, 'Courier New', monospace; font-size: 8.2pt; line-height: 1.44; overflow-x: auto; margin: 8px 0; border: 1px solid #334155; }
+    pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .tag-m { display: inline-block; background: #f59e0b; color: #0f172a; font-weight: 800; padding: 0 5px; border-radius: 3px; font-size: 7.8pt; }
+    .kw { color: #38bdf8; font-weight: 600; }
+    .str { color: #86efac; }
+    .num { color: #fbbf24; }
+    .pp { color: #c084fc; }
+    .cm { color: #94a3b8; font-style: italic; }
 
     .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #133857; border-radius: 5px; padding: 6px 10px; margin: 8px 0; font-size: 8.8pt; text-align: center; line-height: 2; }
     .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; line-height: 1.3; }
@@ -91,7 +99,7 @@
     <div class="exam-banner">
       <div>
         <h1>ÉVALUATION DE RATTRAPAGE — Communications Sans Fil IoT &amp; LoRaWAN</h1>
-        <div class="sub">BTS CIEL — Option B (Électronique et Réseaux) — 2<sup>e</sup> Année &bull; Choix de solutions, Débit, Duty Cycle, Énergie SF7 / SF12 &amp; Trame LoRaWAN</div>
+        <div class="sub">BTS CIEL — Option B (Électronique et Réseaux) — 2<sup>e</sup> Année &bull; Choix de solutions, Débit, Duty Cycle, Énergie SF7 / SF12, Code LoRa &amp; Trame LoRaWAN</div>
       </div>
       <span class="pill-sujet">SUJET ÉLÈVE</span>
     </div>
@@ -112,7 +120,7 @@
   <!-- MISE EN SITUATION -->
   <div class="callout">
     <div class="callout-title">Mise en situation — Supervision d'une Station d'Épuration &amp; de ses Postes de Relevage</div>
-    <p>Une communauté de communes modernise la supervision de sa station d'épuration (STEP) et de ses <strong>postes de relevage</strong> (fosses équipées de pompes) répartis dans la campagne environnante. Votre mission comporte quatre parties <strong>indépendantes</strong> : <strong>rédiger les choix de solutions de communication</strong> à partir du cahier des charges, <strong>analyser le débit et le rapport cyclique (duty cycle)</strong> d'une trame LoRa en SF7 et en SF12, <strong>comparer la consommation énergétique</strong> des deux configurations à partir de relevés de courant, puis <strong>décoder une trame LoRaWAN</strong> capturée sur le serveur réseau.</p>
+    <p>Une communauté de communes modernise la supervision de sa station d'épuration (STEP) et de ses <strong>postes de relevage</strong> (fosses équipées de pompes) répartis dans la campagne environnante. Votre mission comporte cinq parties <strong>indépendantes</strong> : <strong>rédiger les choix de solutions de communication</strong> à partir du cahier des charges, <strong>analyser le débit et le rapport cyclique (duty cycle)</strong> d'une trame LoRa en SF7 et en SF12, <strong>comparer la consommation énergétique</strong> des deux configurations à partir de relevés de courant, <strong>analyser un programme embarqué LoRa</strong>, puis <strong>décoder une trame LoRaWAN</strong> capturée sur le serveur réseau.</p>
   </div>
 
   <!-- ========================================================================= -->
@@ -120,7 +128,7 @@
   <!-- ========================================================================= -->
   <div class="part-bar">
     <span>PARTIE 1 — Cahier des Charges &amp; Choix des Solutions de Communication</span>
-    <span class="part-pts">4,5 points</span>
+    <span class="part-pts">4 points</span>
   </div>
 
   <p>Le bureau d'études doit retenir, pour chacun des 4 sous-systèmes, la technologie la plus pertinente parmi : <strong>Wi-Fi (IEEE 802.11)</strong>, <strong>BLE Beacon (Broadcast)</strong>, <strong>BLE GATT (Connecté)</strong> et <strong>LoRaWAN (868 MHz)</strong>.</p>
@@ -201,7 +209,7 @@
 
   <div class="q-row">
     <div class="q-text"><strong>Q1.3 — Bilan de liaison du poste le plus éloigné (3,5 km) :</strong> La passerelle mesure une puissance reçue <strong>RSSI = &minus;126 dBm</strong>. À l'aide du tableau des sensibilités du module radio (SX1276, BW = 125 kHz), calculer la <strong>marge de liaison</strong> <i>M</i> = RSSI &minus; <i>S</i><sub>RX</sub> en SF7 et en SF12, puis déterminer le <strong>plus petit facteur d'étalement</strong> garantissant la marge minimale exigée de <strong>10 dB</strong>.</div>
-    <span class="q-pts">1,5 pt</span>
+    <span class="q-pts">1 pt</span>
   </div>
   <table>
     <thead>
@@ -223,7 +231,7 @@
   <div class="page-break"></div>
   <div class="part-bar">
     <span>PARTIE 2 — Analyse du Débit, du Temps d'Émission &amp; du Duty Cycle (SF7 vs SF12)</span>
-    <span class="part-pts">5 points</span>
+    <span class="part-pts">4,5 points</span>
   </div>
 
   <div class="callout">
@@ -349,7 +357,7 @@
 
   <div class="q-row">
     <div class="q-text"><strong>Q2.3 — Temps d'émission (Time on Air) de la trame de 21 octets :</strong> À l'aide des valeurs intermédiaires déjà fournies dans le tableau ci-dessous, calculer les <strong>deux dernières lignes</strong> (<i>T</i><sub>payload</sub> et <strong>ToA</strong>) en SF7 et en SF12.</div>
-    <span class="q-pts">1,5 pt</span>
+    <span class="q-pts">1 pt</span>
   </div>
   <table>
     <thead>
@@ -396,7 +404,7 @@
   <div class="page-break"></div>
   <div class="part-bar">
     <span>PARTIE 3 — Analyse Énergétique Comparative du Capteur A : SF7 vs SF12</span>
-    <span class="part-pts">5,5 points</span>
+    <span class="part-pts">4,5 points</span>
   </div>
 
   <div class="callout">
@@ -537,7 +545,7 @@
 
   <div class="q-row">
     <div class="q-text"><strong>Q3.1 —</strong> Relever sur la Figure 2 le courant d'émission <i>I</i><sub>TX</sub> en SF7 et en SF12. Expliquer pourquoi ce courant est <strong>identique</strong> dans les deux cas alors que l'énergie consommée sera très différente.</div>
-    <span class="q-pts">0,75 pt</span>
+    <span class="q-pts">0,5 pt</span>
   </div>
   <div class="answer-box">
     <div class="write-line"></div>
@@ -546,7 +554,7 @@
 
   <div class="q-row">
     <div class="q-text"><strong>Q3.2 — Bilan en quantité d'électricité (capacité consommée) sur un cycle de 600 s :</strong> Compléter le tableau (quantités d'électricité / capacités consommées <i>Q</i> en <strong>mA&middot;s</strong>, 3 chiffres significatifs minimum) puis calculer le courant moyen <i>I</i><sub>moyen</sub> en &micro;A pour chaque SF.</div>
-    <span class="q-pts">2 pts</span>
+    <span class="q-pts">1,5 pt</span>
   </div>
   <table>
     <thead>
@@ -590,7 +598,7 @@
 
   <div class="q-row">
     <div class="q-text"><strong>Q3.5 — Solutions :</strong> En SF12, on cherche la période d'émission minimale <i>T</i> garantissant 5 ans d'autonomie. Montrer que le courant moyen maximal admissible vaut <i>I</i><sub>max</sub> &asymp; 47,5 &micro;A, puis déterminer <i>T</i> (quantité d'électricité / capacité consommée active SF12 : <i>Q</i><sub>actif</sub> &asymp; 69,5 mA&middot;s pour <i>t</i><sub>actif</sub> = 1,843 s). Proposer <strong>deux autres solutions techniques</strong> pour satisfaire le cahier des charges.</div>
-    <span class="q-pts">1 pt</span>
+    <span class="q-pts">0,75 pt</span>
   </div>
   <div class="answer-box">
     <div class="write-line"></div>
@@ -600,12 +608,91 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- PARTIE 4 : DECODAGE DE TRAME LORAWAN                                       -->
+  <!-- PARTIE 4 : ANALYSE D'UN CODE EMBARQUE LORA                                 -->
   <!-- ========================================================================= -->
   <div class="page-break"></div>
   <div class="part-bar">
-    <span>PARTIE 4 — Décodage d'une Trame LoRaWAN Montante (Uplink) du Capteur A</span>
-    <span class="part-pts">5 points</span>
+    <span>PARTIE 4 — Analyse d'un Programme Embarqué LoRa (Capteur A)</span>
+    <span class="part-pts">3 points</span>
+  </div>
+
+  <p>L'extrait de programme Arduino/C++ ci-dessous configure le module radio LoRa (SX1276) d'un capteur de niveau, prépare le tableau d'octets <code>payload</code> en <strong>Big Endian</strong>, émet la trame puis met le microcontrôleur en sommeil profond. Quatre instructions clés sont repérées de <span class="tag-m">[1]</span> à <span class="tag-m">[4]</span>.</p>
+
+  <pre><code><span class="pp">#include</span> <span class="str">&lt;LoRa.h&gt;</span>
+<span class="pp">#include</span> <span class="str">&lt;ArduinoLowPower.h&gt;</span>
+
+<span class="kw">void</span> setup() {
+  <span class="kw">if</span> (!LoRa.begin(<span class="num">868100000</span>)) { <span class="kw">while</span> (<span class="num">1</span>); }
+  LoRa.setSpreadingFactor(<span class="num">12</span>);                                             <span class="tag-m">[1]</span>
+  LoRa.setSignalBandwidth(<span class="num">125E3</span>);
+  LoRa.setCodingRate4(<span class="num">5</span>);
+  LoRa.setTxPower(<span class="num">14</span>);                                                     <span class="tag-m">[2]</span>
+  LoRa.setSyncWord(<span class="num">0x34</span>);
+  LoRa.enableCrc();
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">uint16_t</span> hauteur_mm = lireHauteur();   <span class="cm">// ex. 2655 mm</span>
+  <span class="kw">int16_t</span>  temp_dC    = lireTemp_dC();   <span class="cm">// en dixièmes de °C</span>
+
+  <span class="kw">uint8_t</span> payload[<span class="num">4</span>];
+  payload[<span class="num">0</span>] = (hauteur_mm &gt;&gt; <span class="num">8</span>) &amp; <span class="num">0xFF</span>;                                   <span class="tag-m">[3]</span>
+  payload[<span class="num">1</span>] = hauteur_mm &amp; <span class="num">0xFF</span>;
+  payload[<span class="num">2</span>] = (temp_dC &gt;&gt; <span class="num">8</span>) &amp; <span class="num">0xFF</span>;
+  payload[<span class="num">3</span>] = temp_dC &amp; <span class="num">0xFF</span>;
+
+  LoRa.beginPacket();
+  LoRa.write(payload, <span class="num">4</span>);
+  LoRa.endPacket();
+
+  LoRa.sleep();
+  LowPower.deepSleep(<span class="num">600000</span>);                                              <span class="tag-m">[4]</span>
+}</code></pre>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q4.1 — Commentaire de code :</strong> Expliquer le rôle technique précis des instructions repérées <span class="tag-m">[1]</span>, <span class="tag-m">[2]</span> et <span class="tag-m">[4]</span> (en précisant les unités des paramètres numériques).</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%;" class="c">Repère</th>
+        <th style="width:88%;">Rôle technique précis et unité du paramètre</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="c"><strong>[1]</strong></td><td style="height:28px;"></td></tr>
+      <tr><td class="c"><strong>[2]</strong></td><td style="height:28px;"></td></tr>
+      <tr><td class="c"><strong>[4]</strong></td><td style="height:28px;"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q4.2 — Découpage en octets (repère <span class="tag-m">[3]</span>) :</strong> Expliquer le rôle des opérateurs <code>&gt;&gt; 8</code> et <code>&amp; 0xFF</code>. Pour <code>hauteur_mm = 2655</code> (soit <code>0x0A5F</code>), donner les valeurs hexadécimales stockées dans <code>payload[0]</code> et <code>payload[1]</code>.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <div class="q-row">
+    <div class="q-text"><strong>Q4.3 — Consommation &amp; adaptation du firmware :</strong> Expliquer pourquoi on appelle <code>LoRa.sleep()</code> et <code>LowPower.deepSleep(600000)</code> plutôt qu'un simple <code>delay(600000)</code>. Indiquer quelles <strong>deux lignes</strong> modifier (et par quelles valeurs) pour passer en <strong>SF7</strong> avec une période d'émission de <strong>30 minutes</strong>.</div>
+    <span class="q-pts">1 pt</span>
+  </div>
+  <div class="answer-box">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PARTIE 5 : DECODAGE DE TRAME LORAWAN                                       -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="part-bar">
+    <span>PARTIE 5 — Décodage d'une Trame LoRaWAN Montante (Uplink) du Capteur A</span>
+    <span class="part-pts">4 points</span>
   </div>
 
   <p>Le serveur d'application affiche la trame <strong>PHYPayload de 21 octets</strong> reçue du poste de relevage n°7 (rappel de la Figure 1 ci-dessous). La charge utile <code>FRMPayload</code>, normalement <strong>chiffrée en AES-128</strong> avec la clé <code>AppSKey</code>, est présentée ici <strong>déjà déchiffrée</strong>. Les champs de l'en-tête LoRaWAN (<code>DevAddr</code>, <code>FCnt</code>) sont transmis en <strong>Little Endian</strong> ; les mesures applicatives du <code>FRMPayload</code> sont codées en <strong>Big Endian</strong> (documentation constructeur).</p>
@@ -719,8 +806,8 @@
   </table>
 
   <div class="q-row">
-    <div class="q-text"><strong>Q4.1 — En-tête MAC (o.00) :</strong> Convertir l'octet MHDR en binaire et identifier le <strong>type de message</strong> (MType). En déduire si le capteur attend un acquittement du réseau et l'intérêt de ce choix pour la consommation et le duty cycle.</div>
-    <span class="q-pts">1,25 pt</span>
+    <div class="q-text"><strong>Q5.1 — En-tête MAC (o.00) :</strong> Convertir l'octet MHDR en binaire et identifier le <strong>type de message</strong> (MType). En déduire si le capteur attend un acquittement du réseau et l'intérêt de ce choix pour la consommation et le duty cycle.</div>
+    <span class="q-pts">1 pt</span>
   </div>
   <div class="answer-box">
     <div class="write-line"></div>
@@ -728,8 +815,8 @@
   </div>
 
   <div class="q-row">
-    <div class="q-text"><strong>Q4.2 — FHDR (o.01..07) :</strong> Reconstituer le <strong>DevAddr</strong> 32 bits (Little Endian), décoder l'octet <strong>FCtrl</strong> (état du bit ADR et valeur de FOptsLen) et donner la valeur décimale du compteur <strong>FCnt</strong>. Quel type d'attaque le compteur FCnt permet-il de contrer ?</div>
-    <span class="q-pts">2 pts</span>
+    <div class="q-text"><strong>Q5.2 — FHDR (o.01..07) :</strong> Reconstituer le <strong>DevAddr</strong> 32 bits (Little Endian), décoder l'octet <strong>FCtrl</strong> (état du bit ADR et valeur de FOptsLen) et donner la valeur décimale du compteur <strong>FCnt</strong>. Quel type d'attaque le compteur FCnt permet-il de contrer ?</div>
+    <span class="q-pts">1,5 pt</span>
   </div>
   <div class="answer-box">
     <div class="write-line"></div>
@@ -738,8 +825,8 @@
   </div>
 
   <div class="q-row">
-    <div class="q-text"><strong>Q4.3 — Données applicatives (o.09..16) :</strong> Compléter le tableau de décodage du FRMPayload.</div>
-    <span class="q-pts">1,75 pt</span>
+    <div class="q-text"><strong>Q5.3 — Données applicatives (o.09..16) :</strong> Compléter le tableau de décodage du FRMPayload.</div>
+    <span class="q-pts">1,5 pt</span>
   </div>
   <table>
     <thead>

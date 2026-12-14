@@ -40,11 +40,11 @@
 
   <div class="banner">
     <h1>CORRIGÉ &amp; BARÈME — Évaluation de Rattrapage : Communications Sans Fil IoT &amp; LoRaWAN</h1>
-    <div class="sub">Document enseignant — ne pas diffuser aux étudiants • Total : 4,5 + 5 + 5,5 + 5 = 20 points</div>
+    <div class="sub">Document enseignant — ne pas diffuser aux étudiants • Total : 4 + 4,5 + 4,5 + 3 + 4 = 20 points</div>
   </div>
 
   <!-- PARTIE 1 -->
-  <div class="part-bar"><span>PARTIE 1 — Cahier des Charges &amp; Choix des Solutions</span><span class="pts">4,5 pts</span></div>
+  <div class="part-bar"><span>PARTIE 1 — Cahier des Charges &amp; Choix des Solutions</span><span class="pts">4 pts</span></div>
 
   <div class="q">Q1.1 — Choix technologiques <span>2 pts</span></div>
   <table>
@@ -70,7 +70,7 @@
   </table>
   <p class="bareme">0,25 pt par ligne correcte (ordres de grandeur acceptés).</p>
 
-  <div class="q">Q1.3 — Bilan de liaison <span>1,5 pt</span></div>
+  <div class="q">Q1.3 — Bilan de liaison <span>1 pt</span></div>
   <div class="ans">
     <i>M</i> = RSSI &minus; <i>S</i><sub>RX</sub><br/>
     SF7 : <i>M</i> = &minus;126 &minus; (&minus;123) = <span class="ko">&minus;3 dB</span> &rArr; signal inférieur à la sensibilité : <strong>liaison impossible</strong>.<br/>
@@ -80,7 +80,7 @@
   <p class="bareme">0,5 SF7 + 0,5 SF12 + 0,5 justification du choix SF12.</p>
 
   <!-- PARTIE 2 -->
-  <div class="part-bar"><span>PARTIE 2 — Débit, Time on Air &amp; Duty Cycle</span><span class="pts">5 pts</span></div>
+  <div class="part-bar"><span>PARTIE 2 — Débit, Time on Air &amp; Duty Cycle</span><span class="pts">4,5 pts</span></div>
 
   <div class="q">Q2.1 — Durée symbole <span>1 pt</span></div>
   <div class="ans">
@@ -97,7 +97,7 @@
     Un SF élevé étale chaque bit sur un symbole plus long (plus d'énergie par bit, gain de traitement) : le récepteur décode sous le bruit (meilleure sensibilité, donc portée), mais on transmet moins de bits par seconde.
   </div>
 
-  <div class="q">Q2.3 — Time on Air (PL = 21 octets) <span>1,5 pt</span></div>
+  <div class="q">Q2.3 — Time on Air (PL = 21 octets) <span>1 pt</span></div>
   <table>
     <thead><tr><th>Grandeur</th><th class="c">SF7 (DE = 0)</th><th class="c">SF12 (DE = 1)</th></tr></thead>
     <tbody>
@@ -130,14 +130,14 @@
 
   <!-- PARTIE 3 -->
   <div class="page-break"></div>
-  <div class="part-bar"><span>PARTIE 3 — Analyse Énergétique SF7 vs SF12</span><span class="pts">5,5 pts</span></div>
+  <div class="part-bar"><span>PARTIE 3 — Analyse Énergétique SF7 vs SF12</span><span class="pts">4,5 pts</span></div>
 
-  <div class="q">Q3.1 — Courant d'émission <span>0,75 pt</span></div>
+  <div class="q">Q3.1 — Courant d'émission <span>0,5 pt</span></div>
   <div class="ans">
     <i>I</i><sub>TX</sub> = <strong>44 mA</strong> dans les deux cas. Le courant dépend de la <strong>puissance d'émission</strong> (+14 dBm, amplificateur PA identique) et non du SF. Le SF ne modifie que la <strong>durée</strong> d'émission (57 ms contre 1 483 ms) : l'énergie <i>E</i> = <i>U</i>&middot;<i>I</i>&middot;<i>t</i> augmente donc proportionnellement au temps.
   </div>
 
-  <div class="q">Q3.2 — Bilan en quantité d'électricité (capacité consommée) <span>2 pts</span></div>
+  <div class="q">Q3.2 — Bilan en quantité d'électricité (capacité consommée) <span>1,5 pt</span></div>
   <table>
     <thead><tr><th>Phase</th><th class="c">I (mA)</th><th class="c">t SF7</th><th class="c">Quantité d'électricité (capacité consommée) Q SF7 (mA&middot;s)</th><th class="c">t SF12</th><th class="c">Quantité d'électricité (capacité consommée) Q SF12 (mA&middot;s)</th></tr></thead>
     <tbody>
@@ -167,7 +167,7 @@
     Rapport = <strong>26</strong> (= rapport des ToA), supérieur au rapport des débits (18,7) du fait du préambule et de l'optimisation bas débit (DE = 1) qui allongent la trame en SF12.
   </div>
 
-  <div class="q">Q3.5 — Période minimale et solutions <span>1 pt</span></div>
+  <div class="q">Q3.5 — Période minimale et solutions <span>0,75 pt</span></div>
   <div class="ans">
     <i>I</i><sub>max</sub> = 2 080 mAh / (5 &times; 8 760 h) = 2 080 / 43 800 = <strong>0,0475 mA = 47,5 &micro;A</strong><br/>
     Condition : [<i>Q</i><sub>actif</sub> + <i>I</i><sub>veille</sub>&middot;(<i>T</i> &minus; <i>t</i><sub>actif</sub>)] / <i>T</i> &le; <i>I</i><sub>max</sub><br/>
@@ -184,16 +184,47 @@
 
   <!-- PARTIE 4 -->
   <div class="page-break"></div>
-  <div class="part-bar"><span>PARTIE 4 — Décodage de la Trame LoRaWAN</span><span class="pts">5 pts</span></div>
+  <div class="part-bar"><span>PARTIE 4 — Analyse d'un Programme Embarqué LoRa (Capteur A)</span><span class="pts">3 pts</span></div>
+
+  <div class="q">Q4.1 — Commentaire de code <span>1 pt</span></div>
+  <table>
+    <thead><tr><th class="c" style="width:10%;">Repère</th><th>Rôle technique attendu</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><strong>[1]</strong></td><td><code>LoRa.setSpreadingFactor(12)</code> : règle le facteur d'étalement sur <strong>SF12</strong> (sans unité, plage 7 à 12) pour maximiser la sensibilité / portée.</td></tr>
+      <tr><td class="c"><strong>[2]</strong></td><td><code>LoRa.setTxPower(14)</code> : fixe la puissance d'émission radio à <strong>+14 dBm</strong> (maximum autorisé en bande 868 MHz en Europe, soit 25 mW).</td></tr>
+      <tr><td class="c"><strong>[4]</strong></td><td><code>LowPower.deepSleep(600000)</code> : place le microcontrôleur en sommeil profond pendant <strong>600 000 ms = 600 s = 10 min</strong> (courant de l'ordre de quelques &micro;A).</td></tr>
+    </tbody>
+  </table>
+  <p class="bareme">0,33 pt par repère (exiger l'unité : dBm pour [2], ms / s / min pour [4]).</p>
+
+  <div class="q">Q4.2 — Découpage en octets (Big Endian) <span>1 pt</span></div>
+  <div class="ans">
+    <code>&gt;&gt; 8</code> décale la valeur de 8 bits vers la droite afin d'extraire l'<strong>octet de poids fort (MSB)</strong> ; <code>&amp; 0xFF</code> applique un masque sur les 8 bits de poids faible pour ne conserver qu'un octet (<strong>LSB</strong> sur <code>payload[1]</code>).<br/>
+    Pour <code>hauteur_mm = 2655 = 0x0A5F</code> : <code>payload[0] = 0x0A</code> et <code>payload[1] = 0x5F</code> (ordre Big Endian, cohérent avec la trame de la Partie 5).
+  </div>
+
+  <div class="q">Q4.3 — Consommation &amp; adaptation du firmware <span>1 pt</span></div>
+  <div class="ans">
+    Avec <code>delay(600000)</code>, le microcontrôleur reste <strong>actif</strong> (plusieurs mA) et le module radio reste alimenté : la pile serait vidée en quelques jours au lieu de plusieurs années. <code>LoRa.sleep()</code> coupe l'étage RF et <code>LowPower.deepSleep()</code> abaisse la consommation à quelques &micro;A.<br/>
+    Modifications pour SF7 et 30 min (1 800 s = 1 800 000 ms) :
+    <ul>
+      <li><code>LoRa.setSpreadingFactor(7);</code></li>
+      <li><code>LowPower.deepSleep(1800000);</code></li>
+    </ul>
+  </div>
+
+  <!-- PARTIE 5 -->
+  <div class="page-break"></div>
+  <div class="part-bar"><span>PARTIE 5 — Décodage de la Trame LoRaWAN</span><span class="pts">4 pts</span></div>
   <p style="font-family:Consolas,monospace; text-align:center; background:#0f172a; color:#38bdf8; padding:8px; border-radius:6px;">40 | 1A 3F 0B 26 | 80 | 2A 00 | 02 | 0A 5F FF EC 0D F2 05 0C | 7B 3E 91 C4</p>
 
-  <div class="q">Q4.1 — MHDR <span>1,25 pt</span></div>
+  <div class="q">Q5.1 — MHDR <span>1 pt</span></div>
   <div class="ans">
     0x40 = <code>0100 0000</code> &rArr; MType = <code>010</code> = <strong>Unconfirmed Data Up</strong> ; RFU = 000 ; Major = 00 (LoRaWAN R1).<br/>
     Trame <strong>non confirmée</strong> : le capteur n'attend pas d'acquittement &rArr; pas de réémission, pas de trame descendante de la passerelle (qui est elle aussi soumise au duty cycle) &rArr; économie d'énergie et de temps d'antenne. Les fenêtres RX1/RX2 restent toutefois ouvertes (classe A).
   </div>
 
-  <div class="q">Q4.2 — FHDR <span>2 pts</span></div>
+  <div class="q">Q5.2 — FHDR <span>1,5 pt</span></div>
   <div class="ans">
     DevAddr : octets 1A 3F 0B 26 en LE &rArr; <strong>0x260B3F1A</strong> (préfixe 0x26 : plage d'adresses attribuée à The Things Network).<br/>
     FCtrl = 0x80 = <code>1000 0000</code> &rArr; <strong>ADR = 1</strong> (débit adaptatif activé), ADRACKReq = 0, ACK = 0, <strong>FOptsLen = 0</strong> (aucune option MAC, donc pas de champ FOpts).<br/>
@@ -201,7 +232,7 @@
     Le FCnt (vérifié par le serveur réseau et protégé par le MIC) contre les <strong>attaques par rejeu</strong> (replay attack) : une trame capturée puis réémise avec un compteur déjà utilisé est rejetée.
   </div>
 
-  <div class="q">Q4.3 — FRMPayload <span>1,75 pt</span></div>
+  <div class="q">Q5.3 — FRMPayload <span>1,5 pt</span></div>
   <table>
     <thead><tr><th>Grandeur</th><th>Octets bruts</th><th>Valeur entière</th><th>Valeur physique &amp; interprétation</th></tr></thead>
     <tbody>
@@ -212,7 +243,7 @@
       <tr><td>Démarrages pompes</td><td><code>0C</code></td><td>12</td><td><strong>12 démarrages</strong> dans l'heure (cyclage important, cohérent avec l'alarme)</td></tr>
     </tbody>
   </table>
-  <p class="bareme">0,25 pt par ligne + 0,25 pour la justification du complément à 2 + 0,25 pour l'interprétation (mode alarme &rArr; lien avec Q2.5).</p>
+  <p class="bareme">0,25 pt par ligne + 0,25 pour la justification du complément à 2 (total 1,5 pt).</p>
 
   
 </body>
